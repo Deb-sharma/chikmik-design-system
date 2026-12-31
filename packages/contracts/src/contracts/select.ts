@@ -1,0 +1,48 @@
+import type { ComponentContract } from "../schema.js";
+
+export const selectContract: ComponentContract = {
+  name: "Select",
+  tag: "chikmik-select",
+  description: {
+    use: "Use Select when a person must choose one value from a short labelled list, such as a region or status filter.",
+    avoid: "Do not use Select for free text, multi-select, or a date range. Use DateRange for start and end dates.",
+  },
+  props: [
+    { name: "label", type: "string", required: true, description: "Visible label for the control.", bindable: true },
+    { name: "value", type: "string", required: false, description: "Currently selected option value.", bindable: true },
+    { name: "options", type: "array", required: true, description: "List of { value, label } options.", bindable: true },
+    { name: "disabled", type: "boolean", required: false, description: "Disables the control.", bindable: true },
+  ],
+  events: [
+    {
+      name: "change",
+      description: "Fires when the selected value changes.",
+      detail: "{ value: string }",
+    },
+  ],
+  tokens: [
+    "--chikmik-input-bg",
+    "--chikmik-input-fg",
+    "--chikmik-input-border",
+    "--chikmik-input-radius",
+    "--chikmik-focus-ring",
+    "--chikmik-space-xs",
+    "--chikmik-space-sm",
+    "--chikmik-font-family-body",
+    "--chikmik-font-size-body",
+  ],
+  states: ["default", "disabled", "empty"],
+  examples: [
+    {
+      title: "Region filter",
+      props: {
+        label: "Region",
+        value: "emea",
+        options: [
+          { value: "emea", label: "EMEA" },
+          { value: "amer", label: "AMER" },
+        ],
+      },
+    },
+  ],
+};

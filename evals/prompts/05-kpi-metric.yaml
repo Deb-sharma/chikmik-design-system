@@ -1,0 +1,9 @@
+id: kpi-metric
+prompt: Show one labelled metric for open tickets. Do not use a chart.
+must_include:
+  - KpiTile
+must_bind:
+  - /kpi/value
+must_not_include:
+  - ForecastChart
+  - BarChart

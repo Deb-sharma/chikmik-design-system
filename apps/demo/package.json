@@ -1,0 +1,30 @@
+{
+  "name": "@chikmik/demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Offline sales demo that renders recorded A2UI with mock data.",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:deps && vite --host 127.0.0.1 --port 4178",
+    "build": "npm run build:deps && vite build",
+    "build:deps": "npm run build -w @chikmik/tokens && npm run generate -w @chikmik/contracts && npm run build -w @chikmik/elements && npm run build -w @chikmik/catalog && npm run build -w @chikmik/evals",
+    "preview": "vite preview --host 127.0.0.1 --port 4178",
+    "demo:live": "npm run build:deps && node server/demo-live.mjs",
+    "test": "npm run build && playwright test && node --test tests/live-server.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@chikmik/catalog": "0.0.0",
+    "@chikmik/elements": "0.0.0",
+    "@chikmik/evals": "0.0.0",
+    "@chikmik/tokens": "0.0.0",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.19.1",
+    "playwright": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

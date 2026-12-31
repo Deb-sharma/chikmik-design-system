@@ -1,0 +1,8 @@
+id: status-alert
+prompt: Show a danger status message that a fictional import failed. Include the status as text.
+must_include:
+  - Alert
+must_bind:
+  - /alert/message
+must_not_include:
+  - KpiTile

@@ -1,0 +1,110 @@
+{
+  "color": {
+    "white": { "$type": "color", "$value": "#ffffff" },
+    "black": { "$type": "color", "$value": "#0b0d10" },
+    "gray": {
+      "50": { "$type": "color", "$value": "#f5f6f8" },
+      "100": { "$type": "color", "$value": "#e8eaee" },
+      "200": { "$type": "color", "$value": "#d5d8de" },
+      "300": { "$type": "color", "$value": "#b7bcc6" },
+      "400": { "$type": "color", "$value": "#8b929e" },
+      "500": { "$type": "color", "$value": "#6b7280" },
+      "600": { "$type": "color", "$value": "#4b5563" },
+      "700": { "$type": "color", "$value": "#374151" },
+      "800": { "$type": "color", "$value": "#1f2933" },
+      "900": { "$type": "color", "$value": "#14181f" },
+      "950": { "$type": "color", "$value": "#0e1116" }
+    },
+    "blue": {
+      "400": { "$type": "color", "$value": "#60a5fa" },
+      "600": { "$type": "color", "$value": "#1d4ed8" },
+      "700": { "$type": "color", "$value": "#1e40af" }
+    },
+    "green": {
+      "400": { "$type": "color", "$value": "#4ade80" },
+      "700": { "$type": "color", "$value": "#15803d" }
+    },
+    "amber": {
+      "400": { "$type": "color", "$value": "#fbbf24" },
+      "700": { "$type": "color", "$value": "#b45309" }
+    },
+    "red": {
+      "400": { "$type": "color", "$value": "#f87171" },
+      "700": { "$type": "color", "$value": "#b91c1c" }
+    },
+    "violet": {
+      "400": { "$type": "color", "$value": "#a78bfa" },
+      "700": { "$type": "color", "$value": "#6d28d9" }
+    },
+    "cyan": {
+      "400": { "$type": "color", "$value": "#22d3ee" },
+      "700": { "$type": "color", "$value": "#0e7490" }
+    },
+    "orange": {
+      "400": { "$type": "color", "$value": "#fb923c" },
+      "700": { "$type": "color", "$value": "#c2410c" }
+    },
+    "pink": {
+      "400": { "$type": "color", "$value": "#f472b6" },
+      "700": { "$type": "color", "$value": "#be185d" }
+    }
+  },
+  "space": {
+    "0": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+    "1": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } },
+    "2": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } },
+    "3": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
+    "4": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+    "5": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } },
+    "6": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } },
+    "8": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+    "10": { "$type": "dimension", "$value": { "value": 40, "unit": "px" } },
+    "12": { "$type": "dimension", "$value": { "value": 48, "unit": "px" } }
+  },
+  "font": {
+    "family": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica",
+          "Arial",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ]
+      }
+    },
+    "size": {
+      "sm": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
+      "md": { "$type": "dimension", "$value": { "value": 14, "unit": "px" } },
+      "lg": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+      "xl": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } }
+    },
+    "weight": {
+      "regular": { "$type": "fontWeight", "$value": 400 },
+      "medium": { "$type": "fontWeight", "$value": 500 },
+      "semibold": { "$type": "fontWeight", "$value": 600 }
+    },
+    "lineHeight": {
+      "tight": { "$type": "number", "$value": 1.25 },
+      "normal": { "$type": "number", "$value": 1.5 }
+    }
+  },
+  "radius": {
+    "sm": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } },
+    "md": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } }
+  }
+}

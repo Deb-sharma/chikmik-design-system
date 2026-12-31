@@ -1,0 +1,8 @@
+id: radio-choice
+prompt: Let a person pick one severity from a short labelled list using a radio group.
+must_include:
+  - RadioGroup
+must_bind:
+  - /filters/severity
+must_not_include:
+  - Checkbox

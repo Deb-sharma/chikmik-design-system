@@ -1,0 +1,42 @@
+{
+  "name": "@chikmik/catalog",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Self-contained A2UI core catalog and adapters.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./catalog-id": {
+      "types": "./dist/catalog-id.d.ts",
+      "import": "./dist/catalog-id.js"
+    },
+    "./validator": {
+      "types": "./dist/validator-entry.d.ts",
+      "import": "./dist/validator-entry.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ./scripts/copy-generated.mjs && esbuild src/index.ts --bundle --format=esm --outfile=dist/bundle.js",
+    "test": "npm run build -w @chikmik/elements && npm run build && vitest run && playwright test",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@a2ui/lit": "0.17.3",
+    "@a2ui/web_core": "0.19.1",
+    "@chikmik/elements": "0.0.0",
+    "@chikmik/tokens": "0.0.0",
+    "lit": "^3.3.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.19.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

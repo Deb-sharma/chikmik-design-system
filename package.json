@@ -1,0 +1,43 @@
+{
+  "name": "chikmik-design-system",
+  "private": true,
+  "type": "module",
+  "description": "Open source, machine-readable design system for consoles, UIs, and AI-composed screens.",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "evals"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -b --pretty false",
+    "generate": "npm run generate -w @chikmik/contracts",
+    "check:generated": "npm run check -w @chikmik/contracts",
+    "test": "npm run test --workspaces --if-present",
+    "build:tokens": "npm run build -w @chikmik/tokens",
+    "build:storybook": "npm run build-storybook -w @chikmik/storybook",
+    "storybook": "npm run storybook -w @chikmik/storybook",
+    "demo": "npm run dev -w @chikmik/demo",
+    "demo:live": "npm run demo:live -w @chikmik/demo",
+    "evals": "npm run build:tokens && npm run generate && npm run build -w @chikmik/elements && npm run build -w @chikmik/catalog && npm run evals -w @chikmik/evals"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.32.0",
+    "globals": "^17.15.1",
+    "@types/node": "^22.19.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "zod": "^4.6.7"
+  }
+}

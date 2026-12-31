@@ -1,0 +1,9 @@
+id: donut-share
+prompt: Show fictional sales share by region as parts of a whole.
+must_include:
+  - DonutChart
+must_bind:
+  - /chart/slices
+must_not_include:
+  - BarChart
+  - ForecastChart

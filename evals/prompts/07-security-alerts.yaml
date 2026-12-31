@@ -1,0 +1,9 @@
+id: security-alerts
+prompt: Build a security console with a severity Select and a list of Alert messages. Use fictional alert text.
+must_include:
+  - Select
+  - Alert
+must_bind:
+  - /filters/severity
+must_not_include:
+  - ForecastChart

@@ -1,0 +1,8 @@
+id: checkbox-opt-in
+prompt: Add one labelled checkbox for including a sales region in a report.
+must_include:
+  - Checkbox
+must_bind: []
+must_not_include:
+  - RadioGroup
+  - Select

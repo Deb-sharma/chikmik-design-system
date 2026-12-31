@@ -1,0 +1,31 @@
+{
+  "name": "@chikmik/tokens",
+  "version": "0.0.0",
+  "description": "DTCG design tokens with light and dark themes.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./css": "./dist/css/tokens.css",
+    "./css/tokens.css": "./dist/css/tokens.css",
+    "./reference": "./dist/token-reference.json"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ./scripts/build.mjs && tsc -p tsconfig.build.json",
+    "test": "npm run build && vitest run",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "style-dictionary": "^5.8.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

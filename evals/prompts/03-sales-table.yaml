@@ -1,0 +1,8 @@
+id: sales-table
+prompt: Show monthly sales rows in a table with sorting and paging. Bind columns and rows from host data.
+must_include:
+  - DataTable
+must_bind:
+  - /table/rows
+must_not_include:
+  - BarChart

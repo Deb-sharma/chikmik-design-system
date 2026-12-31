@@ -1,0 +1,9 @@
+id: bar-compare
+prompt: Compare fictional sales by region with a bar chart. Bind the series from host data.
+must_include:
+  - BarChart
+must_bind:
+  - /chart/series
+must_not_include:
+  - ForecastChart
+  - DonutChart

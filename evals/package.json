@@ -1,0 +1,29 @@
+{
+  "name": "@chikmik/evals",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Golden prompt evals for the Chikmik core catalog.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "evals": "npm run build && node dist/cli.js",
+    "test": "npm run build -w @chikmik/contracts && npm run build -w @chikmik/elements && npm run build -w @chikmik/catalog && npm run build && vitest run",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@chikmik/catalog": "0.0.0",
+    "@chikmik/contracts": "0.0.0",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

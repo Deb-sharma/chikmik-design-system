@@ -1,0 +1,8 @@
+id: tabs-panels
+prompt: Show sales overview and details in Tabs with two panels. Do not use Tabs as app navigation.
+must_include:
+  - Tabs
+  - Text
+must_bind: []
+must_not_include:
+  - Modal

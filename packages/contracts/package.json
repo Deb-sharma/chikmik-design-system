@@ -1,0 +1,27 @@
+{
+  "name": "@chikmik/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Machine-readable component contracts and generators.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "generate": "npm run build && node ./scripts/generate.mjs",
+    "check": "npm run build && node ./scripts/check-generated.mjs && node ./scripts/check-exports.mjs",
+    "test": "npm run generate && vitest run",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "button": {
+    "bg": { "$type": "color", "$value": "{color.bg.surface}" },
+    "fg": { "$type": "color", "$value": "{color.text.primary}" },
+    "border": { "$type": "color", "$value": "{color.border.default}" },
+    "radius": { "$type": "dimension", "$value": "{radius.control}" }
+  },
+  "input": {
+    "bg": { "$type": "color", "$value": "{color.bg.surface}" },
+    "fg": { "$type": "color", "$value": "{color.text.primary}" },
+    "border": { "$type": "color", "$value": "{color.border.default}" },
+    "radius": { "$type": "dimension", "$value": "{radius.control}" }
+  },
+  "card": {
+    "bg": { "$type": "color", "$value": "{color.bg.surface}" },
+    "border": { "$type": "color", "$value": "{color.border.default}" },
+    "radius": { "$type": "dimension", "$value": "{radius.surface}" }
+  },
+  "focus": {
+    "ring": { "$type": "color", "$value": "{color.status.info}" }
+  }
+}

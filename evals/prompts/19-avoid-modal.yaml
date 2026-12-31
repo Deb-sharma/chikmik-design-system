@@ -1,0 +1,8 @@
+id: avoid-modal
+prompt: Show a sales KPI and a short note. Do not open or include a Modal.
+must_include:
+  - KpiTile
+  - Text
+must_bind: []
+must_not_include:
+  - Modal

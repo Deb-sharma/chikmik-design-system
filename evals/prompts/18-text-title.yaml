@@ -1,0 +1,7 @@
+id: text-title
+prompt: Show the page title Sales as plain text. Do not pass markup.
+must_include:
+  - Text
+must_bind: []
+must_not_include:
+  - Alert

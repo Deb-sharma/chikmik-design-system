@@ -1,0 +1,8 @@
+id: confirm-modal
+prompt: Add a confirm dialog for dismissing a fictional alert. A Button must open the Modal. Do not open it from the payload alone.
+must_include:
+  - Button
+  - Modal
+must_bind: []
+must_not_include:
+  - Form

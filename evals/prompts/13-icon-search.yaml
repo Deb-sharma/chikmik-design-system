@@ -1,0 +1,8 @@
+id: icon-search
+prompt: Show a decorative search icon next to a filter label. Pick the icon by name. Do not supply SVG.
+must_include:
+  - Icon
+  - Text
+must_bind: []
+must_not_include:
+  - Sparkline

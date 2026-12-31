@@ -1,0 +1,20 @@
+id: sales-filters
+prompt: Build a sales filter bar with a region Select and a DateRange. Bind both controls to host filter data.
+must_include:
+  - Select
+  - DateRange
+must_bind:
+  - /filters/region
+  - /filters/start
+must_not_include:
+  - ForecastChart
+dataModel:
+  filters:
+    region: emea
+    regionOptions:
+      - value: emea
+        label: EMEA
+      - value: amer
+        label: AMER
+    start: "2026-07-01"
+    end: "2026-12-31"

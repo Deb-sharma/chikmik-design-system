@@ -1,0 +1,8 @@
+id: bind-alert
+prompt: Show a warning Alert whose message comes from host data at /alert/message.
+must_include:
+  - Alert
+must_bind:
+  - /alert/message
+must_not_include:
+  - Form

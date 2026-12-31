@@ -1,0 +1,1808 @@
+{
+  "$id": "https://example.com/catalogs/chikmik/v1",
+  "protocolVersion": "1.0",
+  "title": "Chikmik core catalog",
+  "description": "Self-contained Chikmik core catalog.",
+  "components": {
+    "Select": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Select"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Visible label for the control."
+        },
+        "value": {
+          "description": "Currently selected option value.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "options": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "List of { value, label } options."
+        },
+        "disabled": {
+          "description": "Disables the control.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "label",
+        "options"
+      ],
+      "additionalProperties": false,
+      "description": "Use Select when a person must choose one value from a short labelled list, such as a region or status filter. Do not use Select for free text, multi-select, or a date range. Use DateRange for start and end dates."
+    },
+    "DateRange": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "DateRange"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Visible group label."
+        },
+        "start": {
+          "description": "Start date in YYYY-MM-DD.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "end": {
+          "description": "End date in YYYY-MM-DD.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "disabled": {
+          "description": "Disables both date fields.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "Use DateRange when a person must choose a start date and an end date, such as a reporting window. Do not use DateRange for a single date, a time of day, or a list of unrelated dates."
+    },
+    "ForecastChart": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "ForecastChart"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Chart title."
+        },
+        "state": {
+          "description": "ready, loading, empty, error, or insufficient-history.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "actuals": {
+          "description": "Actual points as { x, y }.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "prediction": {
+          "description": "Prediction points as { x, y }.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "lower": {
+          "description": "Lower band points as { x, y }.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "upper": {
+          "description": "Upper band points as { x, y }.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "errorMessage": {
+          "description": "Error text when state is error.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "tableView": {
+          "description": "Shows the series as a text table.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "title"
+      ],
+      "additionalProperties": false,
+      "description": "Use ForecastChart to show actual values, a prediction, and lower and upper bands over time. Do not use ForecastChart to compute a forecast. Pass mock or host-provided series. Do not use it for a single KPI."
+    },
+    "Row": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Row"
+        },
+        "children": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "componentId": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "componentId",
+                "path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Component ids laid out from start to end."
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "children"
+      ],
+      "additionalProperties": false,
+      "description": "Use Row to place related controls side by side, such as sales filters, and wrap them when the container is narrow. Do not use Row to stack a chart above a table. Use Column for vertical sections."
+    },
+    "Column": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Column"
+        },
+        "children": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "componentId": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "componentId",
+                "path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Component ids stacked from top to bottom."
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "children"
+      ],
+      "additionalProperties": false,
+      "description": "Use Column to stack page sections in order, such as filters, a chart, and a table. Do not use Column for a horizontal filter bar. Use Row when items should sit side by side."
+    },
+    "Card": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Card"
+        },
+        "child": {
+          "type": "string",
+          "description": "Component id rendered inside the card."
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "child"
+      ],
+      "additionalProperties": false,
+      "description": "Use Card to group one section, such as a forecast chart or a sales table, on a surface. Do not use Card as a page layout. Use Column or Row to arrange several sections."
+    },
+    "Text": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Text"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Visible text."
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "text"
+      ],
+      "additionalProperties": false,
+      "description": "Use Text to show a short host-provided label or sentence, such as a page title. Do not use Text for a chart, a table, or a control. Pass the words as text. Do not pass markup."
+    },
+    "Button": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Button"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Visible button label."
+        },
+        "disabled": {
+          "description": "Disables the button.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "Use Button for one labelled action, such as applying filters or moving to the next table page. Do not use Button for navigation between app pages or for choosing one value from a list. Use Select for a choice."
+    },
+    "DataTable": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "DataTable"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Accessible name for the table."
+        },
+        "columns": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Columns as { key, label }."
+        },
+        "rows": {
+          "description": "Rows as objects keyed by column key.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "state": {
+          "description": "ready, loading, empty, or error.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "errorMessage": {
+          "description": "Error text when state is error.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "pageSize": {
+          "description": "Rows shown on one page.",
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "label",
+        "columns"
+      ],
+      "additionalProperties": false,
+      "description": "Use DataTable to show rows of host-provided text, with sorting and paging, such as monthly sales. Do not use DataTable to fetch data or to draw a forecast. Pass columns and rows as properties."
+    },
+    "KpiTile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "KpiTile"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Metric name."
+        },
+        "value": {
+          "description": "Metric value as text.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "state": {
+          "description": "ready, loading, empty, or error.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "errorMessage": {
+          "description": "Error text when state is error.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "Use KpiTile to show one labelled metric, such as monthly sales or open tickets. Do not use KpiTile for a chart, a table, or a status message. Use ForecastChart, DataTable, or Alert for those."
+    },
+    "Alert": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Alert"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "info, success, warning, or danger."
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Status text."
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "status",
+        "message"
+      ],
+      "additionalProperties": false,
+      "description": "Use Alert to show a short status message, such as a save failure or a completed import. Do not use Alert for a metric or a form field error summary. Use KpiTile or Form for those."
+    },
+    "Checkbox": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Checkbox"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Visible label."
+        },
+        "checked": {
+          "description": "Whether the box is checked.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "disabled": {
+          "description": "Disables the control.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "required": {
+          "description": "Requires the box to be checked.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "name": {
+          "description": "Form field name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "Use Checkbox for one labelled on or off choice, such as including a sales region. Do not use Checkbox to pick one option from a list. Use RadioGroup or Select for that."
+    },
+    "RadioGroup": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "RadioGroup"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Group label."
+        },
+        "value": {
+          "description": "Selected option value.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "options": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Options as { value, label }."
+        },
+        "disabled": {
+          "description": "Disables the group.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "required": {
+          "description": "Requires a selected option.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "name": {
+          "description": "Form field name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "label",
+        "options"
+      ],
+      "additionalProperties": false,
+      "description": "Use RadioGroup when a person must pick one labelled option from a short list. Do not use RadioGroup for many options or for an on or off choice. Use Select or Checkbox for those."
+    },
+    "Tabs": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Tabs"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Accessible name for the tab list."
+        },
+        "selected": {
+          "description": "Selected tab id.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "tabs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Tabs as { id, label }."
+        },
+        "children": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "componentId": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "componentId",
+                "path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Panel component ids in tab order."
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "label",
+        "tabs",
+        "children"
+      ],
+      "additionalProperties": false,
+      "description": "Use Tabs to switch among related panels, such as sales overview and details. Do not use Tabs as page navigation or to stack every section at once. Use Column for a single page."
+    },
+    "Modal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Modal"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Dialog title."
+        },
+        "trigger": {
+          "type": "string",
+          "description": "Component id that opens the dialog."
+        },
+        "content": {
+          "type": "string",
+          "description": "Component id rendered inside the dialog."
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "title",
+        "trigger",
+        "content"
+      ],
+      "additionalProperties": false,
+      "description": "Use Modal for a titled dialog that a person opens, such as editing a sales note. Do not open Modal from a model payload alone. A user action such as a Button click must open it."
+    },
+    "Form": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Form"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Form name."
+        },
+        "children": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "componentId": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "componentId",
+                "path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Field and action component ids."
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "label",
+        "children"
+      ],
+      "additionalProperties": false,
+      "description": "Use Form to group labelled fields and submit their values together. Do not use Form as a page layout. Use Column to arrange sections that are not submitted together."
+    },
+    "Icon": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "Icon"
+        },
+        "name": {
+          "type": "string",
+          "enum": [
+            "search",
+            "close",
+            "check",
+            "alert",
+            "info",
+            "calendar",
+            "chevronUp",
+            "chevronDown",
+            "chevronLeft",
+            "chevronRight",
+            "download",
+            "refresh",
+            "filter",
+            "user",
+            "shield"
+          ],
+          "description": "Icon name from the fixed list."
+        },
+        "label": {
+          "description": "Accessible name for a meaningful icon.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "decorative": {
+          "description": "Hides the icon from screen readers.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "size": {
+          "description": "sm or md.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "name"
+      ],
+      "additionalProperties": false,
+      "description": "Use Icon to show one named glyph from the fixed list: search, close, check, alert, info, calendar, chevronUp, chevronDown, chevronLeft, chevronRight, download, refresh, filter, user, shield. Do not pass SVG markup. Models pick an icon by name only. Decorative icons must set decorative true. Meaningful icons need a label."
+    },
+    "BarChart": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "BarChart"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Chart title."
+        },
+        "values": {
+          "description": "Points as { x, y }.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "state": {
+          "description": "ready, loading, empty, or error.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "errorMessage": {
+          "description": "Error text when state is error.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "tableView": {
+          "description": "Shows the table view.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "title"
+      ],
+      "additionalProperties": false,
+      "description": "Use BarChart to compare labelled values, such as sales by region. Do not use BarChart for a forecast band or a part-to-whole split. Use ForecastChart or DonutChart for those."
+    },
+    "DonutChart": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "DonutChart"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Chart title."
+        },
+        "slices": {
+          "description": "Slices as { label, value }.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "state": {
+          "description": "ready, loading, empty, or error.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "errorMessage": {
+          "description": "Error text when state is error.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "tableView": {
+          "description": "Shows the table view.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "title"
+      ],
+      "additionalProperties": false,
+      "description": "Use DonutChart to show parts of a whole, such as sales share by region. Do not use DonutChart to compare a trend over time. Use ForecastChart or BarChart for that."
+    }
+  },
+  "$defs": {
+    "ComponentId": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+    },
+    "DynamicValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "@path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "@path"
+          ]
+        }
+      ]
+    },
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Select"
+        },
+        {
+          "$ref": "#/components/DateRange"
+        },
+        {
+          "$ref": "#/components/ForecastChart"
+        },
+        {
+          "$ref": "#/components/Row"
+        },
+        {
+          "$ref": "#/components/Column"
+        },
+        {
+          "$ref": "#/components/Card"
+        },
+        {
+          "$ref": "#/components/Text"
+        },
+        {
+          "$ref": "#/components/Button"
+        },
+        {
+          "$ref": "#/components/DataTable"
+        },
+        {
+          "$ref": "#/components/KpiTile"
+        },
+        {
+          "$ref": "#/components/Alert"
+        },
+        {
+          "$ref": "#/components/Checkbox"
+        },
+        {
+          "$ref": "#/components/RadioGroup"
+        },
+        {
+          "$ref": "#/components/Tabs"
+        },
+        {
+          "$ref": "#/components/Modal"
+        },
+        {
+          "$ref": "#/components/Form"
+        },
+        {
+          "$ref": "#/components/Icon"
+        },
+        {
+          "$ref": "#/components/BarChart"
+        },
+        {
+          "$ref": "#/components/DonutChart"
+        }
+      ]
+    }
+  }
+}

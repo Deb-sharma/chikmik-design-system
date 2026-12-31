@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chikmik catalog fixture</title>
+    <link rel="stylesheet" href="/packages/tokens/dist/css/tokens.css" />
+    <script type="module">
+      import { renderCatalogComponent, renderCatalogTree } from "/packages/catalog/dist/bundle.js";
+      window.renderCatalogComponent = renderCatalogComponent;
+      window.renderCatalogTree = renderCatalogTree;
+    </script>
+  </head>
+  <body>
+    <main id="root"></main>
+  </body>
+</html>

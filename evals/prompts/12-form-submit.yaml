@@ -1,0 +1,10 @@
+id: form-submit
+prompt: Build a labelled form with a region Select and a submit Button. Submit should collect the field values.
+must_include:
+  - Form
+  - Select
+  - Button
+must_bind:
+  - /filters/region
+must_not_include:
+  - DataTable

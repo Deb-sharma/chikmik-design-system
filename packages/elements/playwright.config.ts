@@ -1,0 +1,13 @@
+import { defineConfig } from "@playwright/test";
+
+export default defineConfig({
+  testDir: "./tests",
+  use: {
+    baseURL: "http://127.0.0.1:4177",
+  },
+  webServer: {
+    command: "node tests/server.mjs",
+    port: 4177,
+    reuseExistingServer: true,
+  },
+});

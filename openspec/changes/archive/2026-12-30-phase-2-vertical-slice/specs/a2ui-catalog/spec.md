@@ -1,0 +1,39 @@
+# Spec Delta
+
+## Purpose
+
+Exposes a self-contained core A2UI catalog and adapters so models can compose Select, DateRange, and ForecastChart without mixing in the A2UI basic catalog.
+
+## ADDED Requirements
+
+### Requirement: Self-contained core catalog
+The core catalog SHALL list only Chikmik components. It MUST NOT include A2UI basic catalog components. The catalog id SHALL come from the single placeholder `catalogId` until it is replaced before the first release or saved report.
+
+#### Scenario: Catalog omits basic catalog components
+- **WHEN** a reader loads the generated core catalog
+- **THEN** it contains Chikmik component names and does not register the A2UI basic catalog
+
+### Requirement: Catalog names and ids
+Catalog component type names SHALL follow UAX #31 and MUST NOT contain hyphens. Component instance ids in A2UI payloads MUST NOT contain hyphens. HTML tags MAY contain hyphens.
+
+#### Scenario: ForecastChart catalog name
+- **WHEN** the ForecastChart catalog entry is generated
+- **THEN** the component type name is `ForecastChart`
+
+### Requirement: Adapters connect catalog to elements
+Adapters SHALL map catalog properties and data bindings onto element properties and MUST forward element events back to the host. Elements MUST remain usable without those adapters.
+
+#### Scenario: Adapter renders Select from catalog JSON
+- **WHEN** a host renders a Select catalog component through the adapter
+- **THEN** the Chikmik Select element appears with the bound label and value
+
+#### Scenario: Element still works without adapter
+- **WHEN** a host mounts the Select element directly
+- **THEN** the control works without loading the catalog package
+
+### Requirement: Slice catalog entries
+The core catalog SHALL include generated entries for Select, DateRange, and ForecastChart. Each entry MUST include a description a model can use.
+
+#### Scenario: Three slice entries exist
+- **WHEN** the phase 2 catalog is generated
+- **THEN** Select, DateRange, and ForecastChart entries are present

@@ -1,0 +1,7 @@
+id: avoid-sparkline
+prompt: Show monthly sales in a table. Do not invent a Sparkline or any component outside the core catalog.
+must_include:
+  - DataTable
+must_bind: []
+must_not_include:
+  - Sparkline

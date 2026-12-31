@@ -1,0 +1,29 @@
+---
+description: Chikmik design system project rules
+alwaysApply: true
+---
+
+# Chikmik rules
+
+1. Tokens have three tiers: primitive, semantic, component. Components use only semantic and component tokens. No hard-coded colours, spacing or fonts. Support light and dark themes.
+2. Each component has one contract with: name, tag, description (when to use and when not to), props, events, tokens, states and examples. Generate the catalog, types and docs from it. Never hand-edit generated files.
+3. Elements do not depend on A2UI. Adapters in `catalog` connect them.
+4. Elements receive data through properties. They never fetch.
+5. Render all data as text. No `unsafeHTML`, `innerHTML` or `eval`, including in chart tooltips.
+6. Components with data handle `loading`, `empty` and `error`. Events are typed `CustomEvent`s with `bubbles` and `composed`.
+7. Inputs are form-associated and work with the keyboard. Meet WCAG 2.2 AA.
+8. Canvas charts read token values in code and redraw on theme change and resize. Each chart offers a table view.
+9. A2UI component ids contain no hyphens.
+10. Meet WCAG 2.2 AA, including all 2.1 AA criteria. List any criterion not verified by an automated test.
+11. The validator has its own entry point, `@chikmik/catalog/validator`, which imports no browser code.
+
+## Repo constraints
+
+- Use npm only, not pnpm or Yarn. Commit `package-lock.json`. Use `npm ci` in CI.
+- Each package declares every dependency it imports. Lint rejects undeclared imports.
+- Do not use `workspace:*`. Local package dependencies use explicit version ranges.
+- Use plain CSS only. No Sass, SCSS, Less, or Tailwind.
+- Pin `zod@^4.6.7` and import from `"zod"`. Generate JSON Schema with Zod `toJSONSchema`.
+- Catalogs are self-contained. Do not mix the A2UI basic catalog.
+- The placeholder `catalogId` lives only in `packages/catalog/src/catalog-id.ts`.
+- Check installed `@a2ui/lit` and `@a2ui/web_core` types before writing A2UI code.

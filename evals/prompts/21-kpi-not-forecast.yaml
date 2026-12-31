@@ -1,0 +1,8 @@
+id: kpi-not-forecast
+prompt: Show current monthly sales as one metric. Do not draw a forecast chart.
+must_include:
+  - KpiTile
+must_bind:
+  - /kpi/value
+must_not_include:
+  - ForecastChart

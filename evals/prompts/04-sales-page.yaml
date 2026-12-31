@@ -1,0 +1,12 @@
+id: sales-page
+prompt: Compose a sales console page with filters, a forecast chart, and a sales table stacked in a column.
+must_include:
+  - Column
+  - Select
+  - DateRange
+  - ForecastChart
+  - DataTable
+must_bind:
+  - /filters/region
+must_not_include:
+  - Modal

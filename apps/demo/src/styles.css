@@ -1,0 +1,108 @@
+:root {
+  color: var(--chikmik-color-text-primary);
+  background: var(--chikmik-color-bg-canvas);
+  font-family: var(--chikmik-font-family-body);
+}
+
+body {
+  margin: 0;
+}
+
+nav,
+header,
+main,
+#errors,
+#inspector {
+  padding: var(--chikmik-space-md);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--chikmik-space-sm);
+  border-bottom: 1px solid var(--chikmik-color-border-default);
+}
+
+nav a {
+  color: var(--chikmik-color-text-primary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  gap: var(--chikmik-space-md);
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+.states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--chikmik-space-sm);
+}
+
+button,
+nav a {
+  background: var(--chikmik-button-bg);
+  color: var(--chikmik-button-fg);
+  border: 1px solid var(--chikmik-button-border);
+  border-radius: var(--chikmik-button-radius);
+  padding: var(--chikmik-space-xs) var(--chikmik-space-sm);
+  font: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+nav a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--chikmik-focus-ring);
+  outline-offset: 2px;
+}
+
+#inspector pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: var(--chikmik-color-bg-surface);
+  border: 1px solid var(--chikmik-color-border-default);
+  padding: var(--chikmik-space-sm);
+}
+
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chikmik-space-md);
+  max-width: min(24rem, 100%);
+}
+
+.chat-message {
+  border: 1px solid var(--chikmik-color-border-default);
+  padding: var(--chikmik-space-sm);
+  container-type: inline-size;
+}
+
+#gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chikmik-space-md);
+  padding: var(--chikmik-space-md);
+  background: var(--chikmik-color-bg-canvas);
+  color: var(--chikmik-color-text-primary);
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  nav,
+  #inspector,
+  .states,
+  #live-form {
+    display: none;
+  }
+}

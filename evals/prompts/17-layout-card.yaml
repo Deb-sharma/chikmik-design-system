@@ -1,0 +1,8 @@
+id: layout-card
+prompt: Put a sales forecast chart inside a Card.
+must_include:
+  - Card
+  - ForecastChart
+must_bind: []
+must_not_include:
+  - DataTable

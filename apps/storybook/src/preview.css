@@ -1,0 +1,59 @@
+html,
+body {
+  margin: 0;
+  background: var(--chikmik-color-bg-canvas);
+  color: var(--chikmik-color-text-primary);
+  font-family: var(--chikmik-font-family-body);
+  font-size: var(--chikmik-font-size-body);
+}
+
+.token-page {
+  padding: var(--chikmik-space-lg);
+}
+
+.token-page h1 {
+  margin: 0 0 var(--chikmik-space-md);
+  font-size: var(--chikmik-font-size-title);
+}
+
+.token-surfaces {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--chikmik-space-md);
+}
+
+@media (min-width: 960px) {
+  .token-surfaces {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.token-surface {
+  background: var(--chikmik-color-bg-surface);
+  color: var(--chikmik-color-text-primary);
+  border: 1px solid var(--chikmik-color-border-default);
+  border-radius: var(--chikmik-card-radius);
+  padding: var(--chikmik-space-md);
+}
+
+.token-surface table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.token-surface th,
+.token-surface td {
+  text-align: left;
+  padding: var(--chikmik-space-xs) var(--chikmik-space-sm);
+  border-bottom: 1px solid var(--chikmik-color-border-default);
+  vertical-align: top;
+}
+
+.swatch {
+  display: inline-block;
+  width: var(--chikmik-space-md);
+  height: var(--chikmik-space-md);
+  border: 1px solid var(--chikmik-color-border-default);
+  vertical-align: middle;
+  margin-right: var(--chikmik-space-xs);
+}

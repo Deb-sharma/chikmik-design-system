@@ -1,0 +1,9 @@
+id: layout-row
+prompt: Place a region Select and a DateRange side by side in a Row.
+must_include:
+  - Row
+  - Select
+  - DateRange
+must_bind: []
+must_not_include:
+  - Column

@@ -1,0 +1,8 @@
+id: sales-forecast
+prompt: Show six months of fictional sales actuals plus a prediction band. Do not compute a forecast.
+must_include:
+  - ForecastChart
+must_bind:
+  - /chart/actuals
+must_not_include:
+  - DonutChart
