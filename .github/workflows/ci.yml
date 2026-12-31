@@ -15,8 +15,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run lint
+      - run: npm run build:tokens
       - run: npm run generate
+      - run: npm run build -w @chikmik/elements
+      - run: npm run build -w @chikmik/catalog
+      - run: npm run build -w @chikmik/evals
+      - run: npm run lint
       - run: npm run check:generated
       - run: npm test
       - run: npm run evals
