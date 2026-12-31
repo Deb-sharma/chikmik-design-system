@@ -1,5 +1,5 @@
 /**
- * Placeholder catalog id. Replace this value before the first release or the
- * first saved report. Keep the id in this file only.
+ * Production catalog id. Keep the id in this file only.
+ * Catalog v1 is independent of the npm package version.
  */
-export const CATALOG_ID = "https://example.com/catalogs/chikmik/v1";
+export const CATALOG_ID = "https://chikmik.com/catalogs/core/v1";

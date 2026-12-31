@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { CATALOG_ID } from "@chikmik/catalog/catalog-id";
 
 const catalog = JSON.parse(
   readFileSync(path.resolve("generated/core.catalog.json"), "utf8"),
@@ -12,7 +13,7 @@ const catalog = JSON.parse(
 
 test("generated catalog is self-contained and includes the sales-page entries", () => {
   expect(catalog.protocolVersion).toBe("1.0");
-  expect(catalog.$id).toBe("https://example.com/catalogs/chikmik/v1");
+  expect(catalog.$id).toBe(CATALOG_ID);
   expect(Object.keys(catalog.components)).toEqual([
     "Select",
     "DateRange",

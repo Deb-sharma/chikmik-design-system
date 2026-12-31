@@ -2,7 +2,7 @@
 
 ## Choice
 
-The first saved report stores the current placeholder `catalogId` from `packages/catalog/src/catalog-id.ts`. Phase 7 still owns a versioned production id.
+Saved reports store the production `catalogId` from `packages/catalog/src/catalog-id.ts`: `https://chikmik.com/catalogs/core/v1`.
 
 ## Alternative rejected
 

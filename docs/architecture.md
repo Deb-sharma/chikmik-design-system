@@ -2,7 +2,7 @@
 
 Chikmik is a design system that a console can use directly, and that a language model can read as a catalog. Tokens, component contracts, Lit elements, and an A2UI 1.0 core catalog share one source of truth. A host validates a model payload, then renders it. The model never writes HTML.
 
-This document describes the current repository after phases 1 through 6. Changesets publishing, a production catalog id, domain catalogs, and an MCP wrapper are still later work.
+This document describes the current repository through the `0.1.0` library release. Domain catalogs and an MCP wrapper are still later work.
 
 ## What a consumer gets
 
@@ -106,7 +106,7 @@ flowchart LR
 | `@chikmik/tokens` | DTCG 2025.10 tokens in three tiers. Publishes `@chikmik/tokens/css` and TypeScript constants. |
 | `@chikmik/contracts` | One Zod contract per component. Generates types, Storybook pages, and the core catalog. |
 | `@chikmik/elements` | A2UI-free Lit elements. Tags are `chikmik-<name>`. |
-| `@chikmik/catalog` | Generated core catalog, adapters, `renderCatalogTree`, and the placeholder `CATALOG_ID`. |
+| `@chikmik/catalog` | Generated core catalog, adapters, `renderCatalogTree`, and the production `CATALOG_ID`. |
 | `@chikmik/catalog/validator` | Node-safe `validatePayload`. Imports no browser code. |
 | `@chikmik/storybook` | Token reference and generated component pages. |
 | `@chikmik/demo` | Reference host: sales, security, chat, saved report, gallery, inspector, optional live mode. |
@@ -166,7 +166,7 @@ Published components:
 | Structure | Tabs, Modal |
 | Data | DataTable, ForecastChart, BarChart, DonutChart |
 
-The placeholder catalog id is `https://example.com/catalogs/chikmik/v1`. It lives only in `packages/catalog/src/catalog-id.ts`. Replace it before the first release. Saved reports currently store this placeholder.
+The production catalog id is `https://chikmik.com/catalogs/core/v1`. It lives only in `packages/catalog/src/catalog-id.ts`. Saved reports store this id. Catalog v1 is independent of the npm package version.
 
 Modal opens only after a user activates its trigger. Icon accepts a name from the fixed list. Charts receive host-provided series. ForecastChart does not compute a forecast.
 
@@ -302,7 +302,7 @@ Include:
 The eval runner builds this prompt in `evals/src/system-prompt.ts`:
 
 ```text
-Compose an A2UI 1.0 payload for catalog https://example.com/catalogs/chikmik/v1.
+Compose an A2UI 1.0 payload for catalog https://chikmik.com/catalogs/core/v1.
 Return JSON only. Use core catalog component names. Component ids must not contain hyphens.
 Do not invent components. Bind host data with { "@path": "/path" } when a data model is provided.
 Component guidance:
@@ -321,7 +321,7 @@ A valid payload is either a `{ components, dataModel }` object or A2UI 1.0 messa
     "version": "1.0",
     "createSurface": {
       "surfaceId": "sales",
-      "catalogId": "https://example.com/catalogs/chikmik/v1",
+      "catalogId": "https://chikmik.com/catalogs/core/v1",
       "dataModel": {
         "filters": {
           "region": "emea",
@@ -414,13 +414,12 @@ A first response is valid when the validator accepts it. It passes when it is va
 
 These items are designed for, but not finished in this repository:
 
-- Production catalog id and Changesets publishing
 - Domain catalogs such as sales or security on top of core
 - Compatibility tests for a previous major catalog version
 - MCP App wrapper around the renderer
 - Application backends, auth, and real data queries
 
-Until the catalog id changes, treat `https://example.com/catalogs/chikmik/v1` as a placeholder in prompts, payloads, and saved reports.
+Use `https://chikmik.com/catalogs/core/v1` in prompts, payloads, and saved reports.
 
 ## Related documents
 

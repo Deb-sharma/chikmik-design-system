@@ -4,6 +4,10 @@ Machine-readable contracts for the Chikmik core components, including KpiTile, A
 
 ## Install
 
+```bash
+npm install @chikmik/contracts
+```
+
 From this monorepo:
 
 ```bash

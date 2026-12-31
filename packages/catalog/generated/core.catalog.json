@@ -1,5 +1,5 @@
 {
-  "$id": "https://example.com/catalogs/chikmik/v1",
+  "$id": "https://chikmik.com/catalogs/core/v1",
   "protocolVersion": "1.0",
   "title": "Chikmik core catalog",
   "description": "Self-contained Chikmik core catalog.",

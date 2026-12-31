@@ -1,6 +1,6 @@
 # Use the catalog in an app
 
-1. Install `@chikmik/tokens`, `@chikmik/elements`, and `@chikmik/catalog`.
+1. Install `@chikmik/tokens`, `@chikmik/elements`, and `@chikmik/catalog` at `0.1.0` or later.
 2. Import `@chikmik/tokens/css` and set `data-theme` to `light` or `dark`.
 3. Validate recorded or model A2UI with `@chikmik/catalog/validator`.
 4. Render a valid tree with `renderCatalogTree` from `@chikmik/catalog`.

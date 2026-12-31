@@ -17,8 +17,8 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@chikmik/catalog": "0.0.0",
-    "@chikmik/contracts": "0.0.0",
+    "@chikmik/catalog": "0.1.0",
+    "@chikmik/contracts": "0.1.0",
     "yaml": "^2.8.1"
   },
   "devDependencies": {

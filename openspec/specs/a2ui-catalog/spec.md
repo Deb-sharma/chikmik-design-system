@@ -7,7 +7,7 @@ Exposes a self-contained core A2UI catalog and adapters so models can compose Se
 ## Requirements
 
 ### Requirement: Self-contained core catalog
-The core catalog SHALL list only Chikmik components. It MUST NOT include A2UI basic catalog components. The catalog id SHALL come from the single placeholder `catalogId` until it is replaced before the first release or saved report.
+The core catalog SHALL list only Chikmik components. It MUST NOT include A2UI basic catalog components. The catalog id SHALL come from `packages/catalog/src/catalog-id.ts` only. The production id is `https://chikmik.com/catalogs/core/v1`.
 
 #### Scenario: Catalog omits basic catalog components
 - **WHEN** a reader loads the generated core catalog

@@ -1,5 +1,5 @@
 {
-  "catalogId": "https://example.com/catalogs/chikmik/v1",
+  "catalogId": "https://chikmik.com/catalogs/core/v1",
   "components": [
     "Select",
     "DateRange",

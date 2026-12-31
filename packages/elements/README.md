@@ -4,6 +4,10 @@ A2UI-free Lit elements. Hosts set data through properties. The package does not 
 
 ## Install
 
+```bash
+npm install @chikmik/tokens @chikmik/elements
+```
+
 From this monorepo:
 
 ```bash

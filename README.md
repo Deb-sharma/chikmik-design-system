@@ -34,6 +34,9 @@ npm ci
 | `npm run demo` | Start the sales demo at http://127.0.0.1:4178 |
 | `npm run evals` | Run catalog evals, or skip cleanly when no key is set |
 | `npm run typecheck` | TypeScript strict check |
+| `npm run changeset` | Record a version bump for the next release |
+| `npm run version` | Apply pending Changesets and bump package versions |
+| `npm run release` | Build the libraries and publish them |
 
 ## Storybook
 
@@ -53,15 +56,28 @@ Open http://127.0.0.1:4178. The demo includes sales, security, chat, saved repor
 
 ## Package map
 
-| Path | Package | Phase 6 status |
+| Path | Package | Status |
 | --- | --- | --- |
-| `packages/tokens` | `@chikmik/tokens` | DTCG tokens, themes, generated CSS and TS |
-| `packages/contracts` | `@chikmik/contracts` | Contracts and generators for the core set |
-| `packages/elements` | `@chikmik/elements` | Core elements, including KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart |
-| `packages/catalog` | `@chikmik/catalog` | Core catalog, adapters, and `@chikmik/catalog/validator`; placeholder `catalogId` is in `packages/catalog/src/catalog-id.ts` |
-| `apps/storybook` | `@chikmik/storybook` | Token reference and generated component pages |
-| `apps/demo` | `@chikmik/demo` | Sales, security, chat, saved report, gallery, inspector, optional live mode |
-| `evals` | `@chikmik/evals` | Golden prompts and a runner that reports first-try validity and pass rate |
+| `packages/tokens` | `@chikmik/tokens` | DTCG tokens, themes, generated CSS and TS. Publishable `0.1.0`. |
+| `packages/contracts` | `@chikmik/contracts` | Contracts and generators for the core set. Publishable `0.1.0`. |
+| `packages/elements` | `@chikmik/elements` | Core elements, including KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart. Publishable `0.1.0`. |
+| `packages/catalog` | `@chikmik/catalog` | Core catalog, adapters, and `@chikmik/catalog/validator`. `catalogId` is in `packages/catalog/src/catalog-id.ts`. Publishable `0.1.0`. |
+| `apps/storybook` | `@chikmik/storybook` | Token reference and generated component pages. Private. |
+| `apps/demo` | `@chikmik/demo` | Sales, security, chat, saved report, gallery, inspector, optional live mode. Private. |
+| `evals` | `@chikmik/evals` | Golden prompts and a runner that reports first-try validity and pass rate. Private. |
+
+## Use in an app
+
+```bash
+npm install @chikmik/tokens @chikmik/elements
+```
+
+```ts
+import "@chikmik/tokens/css";
+import "@chikmik/elements";
+```
+
+For generated screens, also install `@chikmik/catalog` and follow `docs/use-catalog-in-an-app.md`.
 
 ## Theming
 
@@ -69,8 +85,16 @@ Hosts import `@chikmik/tokens/css` and set `data-theme="light"` or `data-theme="
 
 ## Catalog id
 
-The placeholder catalog id is `https://example.com/catalogs/chikmik/v1`. Change it in `packages/catalog/src/catalog-id.ts` before the first release or the first saved report.
+The production catalog id is `https://chikmik.com/catalogs/core/v1`. It lives only in `packages/catalog/src/catalog-id.ts`. Catalog v1 is independent of the npm package version.
 
 ## Release
 
-Changesets and publishing land in phase 7.
+`main` is the release branch. The first library version is `0.1.0`. Move to `1.0.0` when a host can install and use the packages from the registry.
+
+1. Land the change on `main` with green CI.
+2. Run `npx changeset` for later user-facing changes.
+3. Run `npm run version` and `npm install`, then commit the version bump.
+4. Tag the release commit, for example `v0.1.0`.
+5. Log in to npm, then run `npm run release`.
+
+`@chikmik/storybook`, `@chikmik/demo`, and `@chikmik/evals` are private and are not published.

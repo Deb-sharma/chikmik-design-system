@@ -4,6 +4,10 @@ DTCG 2025.10 design tokens for Chikmik. The package publishes CSS custom propert
 
 ## Install
 
+```bash
+npm install @chikmik/tokens
+```
+
 From this monorepo:
 
 ```bash

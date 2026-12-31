@@ -1,8 +1,16 @@
 {
   "name": "@chikmik/tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "DTCG design tokens with light and dark themes.",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Deb-sharma/chikmik-design-system.git",
+    "directory": "packages/tokens"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -20,7 +28,8 @@
   "scripts": {
     "build": "node ./scripts/build.mjs && tsc -p tsconfig.build.json",
     "test": "npm run build && vitest run",
-    "typecheck": "tsc -p tsconfig.json --pretty false"
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "prepublishOnly": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^22.19.1",

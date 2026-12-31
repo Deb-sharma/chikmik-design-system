@@ -1,9 +1,16 @@
 {
   "name": "@chikmik/catalog",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Self-contained A2UI core catalog and adapters.",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Deb-sharma/chikmik-design-system.git",
+    "directory": "packages/catalog"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -18,16 +25,21 @@
       "import": "./dist/validator-entry.js"
     }
   },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node ./scripts/copy-generated.mjs && esbuild src/index.ts --bundle --format=esm --outfile=dist/bundle.js",
     "test": "npm run build -w @chikmik/elements && npm run build && vitest run && playwright test",
-    "typecheck": "tsc -p tsconfig.json --pretty false"
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@a2ui/lit": "0.17.3",
     "@a2ui/web_core": "0.19.1",
-    "@chikmik/elements": "0.0.0",
-    "@chikmik/tokens": "0.0.0",
+    "@chikmik/elements": "0.1.0",
+    "@chikmik/tokens": "0.1.0",
     "lit": "^3.3.3",
     "zod": "^4.6.7"
   },

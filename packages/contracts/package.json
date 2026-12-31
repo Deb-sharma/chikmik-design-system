@@ -1,21 +1,33 @@
 {
   "name": "@chikmik/contracts",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Machine-readable component contracts and generators.",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Deb-sharma/chikmik-design-system.git",
+    "directory": "packages/contracts"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "generate": "npm run build && node ./scripts/generate.mjs",
     "check": "npm run build && node ./scripts/check-generated.mjs && node ./scripts/check-exports.mjs",
     "test": "npm run generate && vitest run",
-    "typecheck": "tsc -p tsconfig.json --pretty false"
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "zod": "^4.6.7"

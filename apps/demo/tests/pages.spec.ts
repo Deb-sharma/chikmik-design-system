@@ -35,7 +35,7 @@ test("saved report is read-only and shows catalog version and time", async ({ pa
   await page.goto("/#/report");
   await expect(page.getByRole("heading", { name: "Saved report" })).toBeVisible();
   await expect(page.locator("#report-time")).toHaveText("2026-12-30T12:00:00.000Z");
-  await expect(page.locator("#report-catalog")).toContainText("https://example.com/catalogs/chikmik/v1");
+  await expect(page.locator("#report-catalog")).toContainText("https://chikmik.com/catalogs/core/v1");
   await expect(page.locator("#surface")).toHaveAttribute("aria-readonly", "true");
   await expect(page.locator("chikmik-data-table")).toContainText("Jul");
 });

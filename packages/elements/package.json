@@ -1,22 +1,35 @@
 {
   "name": "@chikmik/elements",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "A2UI-free Lit elements for Chikmik.",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Deb-sharma/chikmik-design-system.git",
+    "directory": "packages/elements"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE.lucide.txt"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --format=esm --outfile=dist/bundle.js --external:@chikmik/tokens",
     "test": "npm run build && playwright test",
-    "typecheck": "tsc -p tsconfig.json --pretty false"
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@chikmik/tokens": "0.0.0",
+    "@chikmik/tokens": "0.1.0",
     "echarts": "^6.1.0",
     "lit": "^3.3.3"
   },

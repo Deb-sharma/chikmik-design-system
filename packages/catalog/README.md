@@ -2,9 +2,13 @@
 
 Self-contained A2UI core catalog and adapters for Select, DateRange, ForecastChart, Row, Column, Card, Text, Button, DataTable, KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart. The catalog does not register the A2UI basic catalog. Modal opens only after a user activates the trigger. Icon accepts a name from the fixed list.
 
-The placeholder `catalogId` lives in `src/catalog-id.ts`. Replace it before the first release or the first saved report.
+The production `catalogId` is `https://chikmik.com/catalogs/core/v1`. It lives only in `src/catalog-id.ts`.
 
 ## Install
+
+```bash
+npm install @chikmik/tokens @chikmik/elements @chikmik/catalog
+```
 
 From this monorepo:
 
@@ -20,7 +24,7 @@ npm run build -w @chikmik/catalog
 | Export | What it is |
 | --- | --- |
 | `@chikmik/catalog` | Core catalog, adapters, `renderCatalogComponent`, and `renderCatalogTree` |
-| `@chikmik/catalog/catalog-id` | Placeholder `CATALOG_ID` |
+| `@chikmik/catalog/catalog-id` | Production `CATALOG_ID` |
 | `@chikmik/catalog/validator` | Node-safe payload validator |
 
 ## Example
