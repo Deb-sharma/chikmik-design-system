@@ -26,19 +26,3 @@ export function recording(
     },
   ];
 }
-
-export function readSurface(payload: Recording): {
-  dataModel: Record<string, unknown>;
-  components: CatalogComponent[];
-} {
-  const create = payload.find((message) => "createSurface" in message)?.createSurface as {
-    dataModel?: Record<string, unknown>;
-  };
-  const update = payload.find((message) => "updateComponents" in message)?.updateComponents as {
-    components: CatalogComponent[];
-  };
-  return {
-    dataModel: create?.dataModel ?? {},
-    components: update?.components ?? [],
-  };
-}

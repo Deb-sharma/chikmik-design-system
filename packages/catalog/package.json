@@ -1,7 +1,7 @@
 {
   "name": "@chikmik/catalog",
   "version": "0.1.0",
-  "description": "Self-contained A2UI core catalog and adapters.",
+  "description": "Self-contained A2UI core catalog, adapters, and host helpers.",
   "type": "module",
   "publishConfig": {
     "access": "public"
@@ -23,6 +23,10 @@
     "./validator": {
       "types": "./dist/validator-entry.d.ts",
       "import": "./dist/validator-entry.js"
+    },
+    "./host": {
+      "types": "./dist/host-entry.d.ts",
+      "import": "./dist/host-entry.js"
     }
   },
   "files": [
@@ -30,7 +34,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node ./scripts/copy-generated.mjs && esbuild src/index.ts --bundle --format=esm --outfile=dist/bundle.js",
+    "build": "tsc -p tsconfig.build.json && node ./scripts/copy-generated.mjs && esbuild src/index.ts --bundle --format=esm --outfile=dist/bundle.js --loader:.css=empty",
     "test": "npm run build -w @chikmik/elements && npm run build && vitest run && playwright test",
     "typecheck": "tsc -p tsconfig.json --pretty false",
     "prepublishOnly": "npm run build"

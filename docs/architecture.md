@@ -9,8 +9,8 @@ This document describes the current repository through the `0.1.0` library relea
 | Consumer | Packages | What it does |
 | --- | --- | --- |
 | Console or app UI | `@chikmik/tokens`, `@chikmik/elements` | Mount Lit elements and pass data through properties. No A2UI and no model. |
-| Generated screen host | tokens, elements, `@chikmik/catalog` | Validate A2UI, resolve bindings, render adapters. |
-| Model or agent | contracts, generated catalog JSON, validator | Read component names, use/avoid text, JSON Schema, and correction errors. |
+| Generated screen host | tokens, elements, `@chikmik/catalog` | Read, validate, repair, and mount A2UI through the public host helpers. |
+| Model or agent | contracts, generated catalog JSON, `@chikmik/catalog/host` | Read component names, use/avoid text, JSON Schema, catalog prompt text, and correction errors. |
 | Eval or CI | `@chikmik/evals`, validator | Score first-try validity and pass rate. Skip cleanly when no key is set. |
 
 Elements never fetch. Hosts own data, routing, and model calls.
@@ -106,8 +106,9 @@ flowchart LR
 | `@chikmik/tokens` | DTCG 2025.10 tokens in three tiers. Publishes `@chikmik/tokens/css` and TypeScript constants. |
 | `@chikmik/contracts` | One Zod contract per component. Generates types, Storybook pages, and the core catalog. |
 | `@chikmik/elements` | A2UI-free Lit elements. Tags are `chikmik-<name>`. |
-| `@chikmik/catalog` | Generated core catalog, adapters, `renderCatalogTree`, and the production `CATALOG_ID`. |
+| `@chikmik/catalog` | Generated core catalog, adapters, `renderCatalogTree`, `mountSurface`, and the production `CATALOG_ID`. |
 | `@chikmik/catalog/validator` | Node-safe `validatePayload`. Imports no browser code. |
+| `@chikmik/catalog/host` | Node-safe `readSurface`, `catalogPrompt`, `normalizePayload`, and `validatePayload`. Imports no browser code. |
 | `@chikmik/storybook` | Token reference and generated component pages. |
 | `@chikmik/demo` | Reference host: sales, security, chat, saved report, gallery, inspector, optional live mode. |
 | `@chikmik/evals` | Golden prompts and a runner that scores model output against the catalog. |
@@ -205,16 +206,16 @@ Pass every value through properties. Handle `loading`, `empty`, and `error` on d
 
 A host that renders generated or recorded screens uses the catalog:
 
-1. Import tokens, elements, and `@chikmik/catalog`.
-2. Validate the payload with `@chikmik/catalog/validator`.
-3. If valid, call `renderCatalogTree(components, dataModel, "root")`.
-4. Listen for composed events on the rendered tree.
-5. If invalid, show the validator errors as text and do not render a fake tree.
+1. Read the payload with `readSurface` from `@chikmik/catalog/host`.
+2. Optionally repair common model mistakes with `normalizePayload`.
+3. Validate with `validatePayload`.
+4. If valid, call `mountSurface(host, payload, { theme })`, or call `renderCatalogTree` after loading tokens and elements.
+5. Listen for composed events on the rendered tree.
+6. If invalid, show the validator errors as text and do not render a fake tree.
 
 ```js
-import "@chikmik/tokens/css";
-import { renderCatalogTree } from "@chikmik/catalog";
-import { validatePayload } from "@chikmik/catalog/validator";
+import { mountSurface } from "@chikmik/catalog";
+import { readSurface, validatePayload } from "@chikmik/catalog/host";
 
 const payload = {
   components: [
@@ -239,14 +240,14 @@ const payload = {
   },
 };
 
-const result = validatePayload(payload);
-if (result.ok) {
-  document.body.append(renderCatalogTree(payload.components, payload.dataModel));
-} else {
+const surface = readSurface(payload);
+const result = mountSurface(document.querySelector("#surface"), payload, { theme: "light" });
+if (!result.ok) {
   for (const error of result.errors) {
     console.log(`${error.path}: ${error.message}`);
   }
 }
+console.log(surface.components.length, validatePayload(payload));
 ```
 
 The validator also accepts A2UI 1.0 messages: `createSurface`, `updateComponents`, and `updateDataModel`. The demo records that message form.
@@ -299,7 +300,7 @@ Include:
 6. The data model the host will actually supply.
 7. The instruction to return JSON only.
 
-The eval runner builds this prompt in `evals/src/system-prompt.ts`:
+A host can start from `catalogPrompt()` in `@chikmik/catalog/host`. That text is built from the generated core catalog. The eval runner builds its own prompt in `evals/src/system-prompt.ts`:
 
 ```text
 Compose an A2UI 1.0 payload for catalog https://chikmik.com/catalogs/core/v1.
@@ -363,6 +364,8 @@ Rules the model must follow:
 - Do not ask ForecastChart to compute a prediction. Bind host-provided series.
 
 ### How the host checks and repairs
+
+`normalizePayload` can flatten nested component maps, repair hyphenated ids, map common aliases such as Button `text` to `label`, drop unknown properties, and fill a missing required display field from the component id. Repair does not mark an invalid payload as valid.
 
 `validatePayload` checks:
 
