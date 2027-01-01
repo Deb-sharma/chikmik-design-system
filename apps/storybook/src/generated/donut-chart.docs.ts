@@ -19,7 +19,19 @@ export const donutChartDocs = {
       "type": "array",
       "required": false,
       "description": "Slices as { label, value }.",
-      "bindable": true
+      "bindable": true,
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        }
+      ]
     },
     {
       "name": "state",

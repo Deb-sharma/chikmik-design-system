@@ -9,7 +9,17 @@ export const barChartContract: ComponentContract = {
   },
   props: [
     { name: "title", type: "string", required: true, description: "Chart title.", bindable: true },
-    { name: "values", type: "array", required: false, description: "Points as { x, y }.", bindable: true },
+    {
+      name: "values",
+      type: "array",
+      required: false,
+      description: "Points as { x, y }.",
+      bindable: true,
+      fields: [
+        { name: "x", type: "string", required: true },
+        { name: "y", type: "number", required: true },
+      ],
+    },
     { name: "state", type: "string", required: false, description: "ready, loading, empty, or error.", bindable: true },
     { name: "errorMessage", type: "string", required: false, description: "Error text when state is error.", bindable: true },
     { name: "tableView", type: "boolean", required: false, description: "Shows the table view.", bindable: true },

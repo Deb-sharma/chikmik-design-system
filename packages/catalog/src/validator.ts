@@ -38,6 +38,123 @@ function readPath(model: unknown, pointer: string): { found: boolean; value: unk
   return { found: true, value: current };
 }
 
+function arraySchema(property: unknown): Record<string, unknown> | undefined {
+  if (!isRecord(property)) return undefined;
+  if (property.type === "array") return property;
+  if (!Array.isArray(property.anyOf)) return undefined;
+  return property.anyOf.find((entry) => isRecord(entry) && entry.type === "array") as
+    | Record<string, unknown>
+    | undefined;
+}
+
+function typeMatches(value: unknown, type: unknown): boolean {
+  if (Array.isArray(type)) return type.some((entry) => typeMatches(value, entry));
+  if (type === "string") return typeof value === "string";
+  if (type === "number") return typeof value === "number";
+  if (type === "boolean") return typeof value === "boolean";
+  return false;
+}
+
+function fieldTypeText(schema: unknown): string {
+  if (!isRecord(schema)) return "unknown";
+  if (typeof schema.type === "string") return schema.type;
+  if (Array.isArray(schema.type)) {
+    return schema.type.filter((entry) => typeof entry === "string").join(" or ");
+  }
+  return "unknown";
+}
+
+function itemRequirementText(items: Record<string, unknown>): string {
+  if (isRecord(items.properties)) {
+    return Object.entries(items.properties)
+      .map(([name, schema]) => `${fieldTypeText(schema)} ${name}`)
+      .join(" and ");
+  }
+  if (items.additionalProperties !== undefined) {
+    return `a record of ${fieldTypeText(items.additionalProperties)}`;
+  }
+  return "the catalog item type";
+}
+
+function validateArrayItems(
+  property: unknown,
+  value: unknown,
+  path: string,
+  componentName: string,
+  propName: string,
+  errors: ValidationError[],
+): void {
+  const array = arraySchema(property);
+  const items = array?.items;
+  if (!isRecord(items) || (!isRecord(items.properties) && items.additionalProperties === undefined)) {
+    return;
+  }
+  if (value === undefined) return;
+  if (!Array.isArray(value)) {
+    errors.push({
+      path,
+      message: `${componentName} ${propName} must be an array of items that require ${itemRequirementText(items)}.`,
+    });
+    return;
+  }
+
+  value.forEach((item, index) => {
+    const itemPath = `${path}[${index}]`;
+    if (!isRecord(item)) {
+      errors.push({
+        path: itemPath,
+        message: `${componentName} ${propName}[${index}] must be an object. Items require ${itemRequirementText(items)}.`,
+      });
+      return;
+    }
+
+    if (isRecord(items.properties)) {
+      const required = Array.isArray(items.required)
+        ? items.required.filter((name): name is string => typeof name === "string")
+        : Object.keys(items.properties);
+      for (const field of required) {
+        if (!(field in item)) {
+          errors.push({
+            path: itemPath,
+            message: `${componentName} ${propName}[${index}] is missing ${field}. Items require ${itemRequirementText(items)}.`,
+          });
+        }
+      }
+      for (const [field, fieldValue] of Object.entries(item)) {
+        const schema = items.properties[field];
+        if (!isRecord(schema)) {
+          if (items.additionalProperties === false) {
+            errors.push({
+              path: itemPath,
+              message: `${componentName} ${propName}[${index}] has unknown field ${field}. Items require ${itemRequirementText(items)}.`,
+            });
+          }
+          continue;
+        }
+        if (!typeMatches(fieldValue, schema.type)) {
+          errors.push({
+            path: itemPath,
+            message: `${componentName} ${propName}[${index}].${field} must be ${fieldTypeText(schema)}. Items require ${itemRequirementText(items)}.`,
+          });
+        }
+      }
+      return;
+    }
+
+    if (items.additionalProperties !== undefined) {
+      for (const [field, fieldValue] of Object.entries(item)) {
+        const allowed = isRecord(items.additionalProperties) ? items.additionalProperties.type : undefined;
+        if (!typeMatches(fieldValue, allowed)) {
+          errors.push({
+            path: itemPath,
+            message: `${componentName} ${propName}[${index}].${field} must be ${fieldTypeText(items.additionalProperties)}. Items require ${itemRequirementText(items)}.`,
+          });
+        }
+      }
+    }
+  });
+}
+
 function collectMessages(payload: unknown): { messages: Record<string, unknown>[]; errors: ValidationError[] } {
   const errors: ValidationError[] = [];
   if (Array.isArray(payload)) {
@@ -203,6 +320,7 @@ export function validatePayload(payload: unknown): ValidationResult {
           message: `Remove unknown property "${key}" from ${name}.`,
         });
       }
+      let resolvedValue = value;
       if (isBinding(value)) {
         const resolved = readPath(dataModel, value["@path"]);
         if (!resolved.found) {
@@ -210,8 +328,11 @@ export function validatePayload(payload: unknown): ValidationResult {
             path: `${path}.${key}`,
             message: `Binding "${value["@path"]}" cannot be resolved. Add that path to the data model or pass a literal value.`,
           });
+          continue;
         }
+        resolvedValue = resolved.value;
       }
+      validateArrayItems(definition.properties?.[key], resolvedValue, `${path}.${key}`, name, key, errors);
     }
 
     if (name === "Row" || name === "Column") {

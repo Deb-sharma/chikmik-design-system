@@ -9,8 +9,25 @@ export const dataTableContract: ComponentContract = {
   },
   props: [
     { name: "label", type: "string", required: true, description: "Accessible name for the table.", bindable: true },
-    { name: "columns", type: "array", required: true, description: "Columns as { key, label }.", bindable: true },
-    { name: "rows", type: "array", required: false, description: "Rows as objects keyed by column key.", bindable: true },
+    {
+      name: "columns",
+      type: "array",
+      required: true,
+      description: "Columns as { key, label }.",
+      bindable: true,
+      fields: [
+        { name: "key", type: "string", required: true },
+        { name: "label", type: "string", required: true },
+      ],
+    },
+    {
+      name: "rows",
+      type: "array",
+      required: false,
+      description: "Rows as objects keyed by column key.",
+      bindable: true,
+      item: "record",
+    },
     {
       name: "state",
       type: "string",

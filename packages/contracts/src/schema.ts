@@ -1,12 +1,35 @@
 import { z } from "zod";
 
-export const propSchema = z.object({
+export const itemFieldSchema = z.object({
   name: z.string().min(1),
-  type: z.enum(["string", "number", "boolean", "array", "object", "child", "childList"]),
+  type: z.enum(["string", "number", "boolean"]),
   required: z.boolean(),
-  description: z.string().min(1),
-  bindable: z.boolean().default(false),
 });
+
+export const propSchema = z
+  .object({
+    name: z.string().min(1),
+    type: z.enum(["string", "number", "boolean", "array", "object", "child", "childList"]),
+    required: z.boolean(),
+    description: z.string().min(1),
+    bindable: z.boolean().default(false),
+    fields: z.array(itemFieldSchema).min(1).optional(),
+    item: z.literal("record").optional(),
+  })
+  .superRefine((prop, ctx) => {
+    if (prop.fields && prop.item) {
+      ctx.addIssue({
+        code: "custom",
+        message: "A prop must not set both fields and item.",
+      });
+    }
+    if ((prop.fields || prop.item) && prop.type !== "array") {
+      ctx.addIssue({
+        code: "custom",
+        message: "fields and item are only valid on array props.",
+      });
+    }
+  });
 
 export const eventSchema = z.object({
   name: z.string().min(1),

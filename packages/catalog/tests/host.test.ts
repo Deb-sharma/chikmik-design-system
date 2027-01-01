@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { catalogPrompt, normalizePayload, readSurface } from "@chikmik/catalog/host";
+import { catalogPrompt, normalizePayload, readSurface, validatePayload } from "@chikmik/catalog/host";
 
 const flat = {
   components: [
@@ -63,6 +63,12 @@ describe("catalogPrompt", () => {
     expect(prompt).toContain("Select");
     expect(prompt).toContain("Text");
   });
+
+  it("includes BarChart values items with x and y", () => {
+    const prompt = catalogPrompt();
+    expect(prompt).toContain("BarChart");
+    expect(prompt).toContain("values items: x string, y number");
+  });
 });
 
 describe("normalizePayload", () => {
@@ -88,6 +94,28 @@ describe("normalizePayload", () => {
       { id: "title", component: "Text", text: "Sales" },
       { id: "root", component: "Column", children: ["title"] },
     ]);
+  });
+
+  it("leaves BarChart label-value points unchanged so validation still fails", () => {
+    const repaired = normalizePayload({
+      components: [
+        {
+          id: "bars",
+          component: "BarChart",
+          title: "Sales",
+          values: { "@path": "/chart/values" },
+        },
+      ],
+      dataModel: {
+        chart: { values: [{ label: "EMEA", value: 10 }] },
+      },
+    });
+    expect(repaired.dataModel).toEqual({
+      chart: { values: [{ label: "EMEA", value: 10 }] },
+    });
+    expect(repaired.components[0]?.values).toEqual({ "@path": "/chart/values" });
+    const result = validatePayload(repaired);
+    expect(result.ok).toBe(false);
   });
 
   it("replaces hyphenated ids and fills a missing required label from the id", () => {

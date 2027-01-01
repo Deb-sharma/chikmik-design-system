@@ -134,3 +134,9 @@ BarChart and DonutChart SHALL render series from properties, handle `loading`, `
 - **WHEN** a user switches DonutChart to table view
 - **THEN** the same values are available as a text table
 
+### Requirement: DataTable row primitive values
+DataTable SHALL accept row values that are string, number, or boolean. Cell values MUST render as text.
+
+#### Scenario: Boolean cell renders as text
+- **WHEN** a DataTable row contains a boolean value
+- **THEN** the matching cell shows that value as text

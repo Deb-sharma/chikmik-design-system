@@ -91,7 +91,16 @@ async function loadContracts() {
 }
 
 function tsType(prop) {
-  if (prop.type === "array") return "unknown[]";
+  if (prop.type === "array") {
+    if (prop.item === "record") return "Array<Record<string, string | number | boolean>>";
+    if (Array.isArray(prop.fields) && prop.fields.length > 0) {
+      const fields = prop.fields
+        .map((field) => `${field.name}${field.required ? "" : "?"}: ${field.type}`)
+        .join("; ");
+      return `Array<{ ${fields} }>`;
+    }
+    return "unknown[]";
+  }
   if (prop.type === "childList") return "string[]";
   if (prop.type === "object") return "Record<string, unknown>";
   if (prop.type === "child") return "string";
@@ -273,6 +282,26 @@ ${stories.join("\n\n")}
 `;
 }
 
+function zodForField(field) {
+  const schema =
+    field.type === "number" ? z.number() : field.type === "boolean" ? z.boolean() : z.string();
+  return field.required ? schema : schema.optional();
+}
+
+function zodForArrayItems(prop) {
+  if (prop.item === "record") {
+    return z.record(z.string(), z.union([z.string(), z.number(), z.boolean()]));
+  }
+  if (Array.isArray(prop.fields) && prop.fields.length > 0) {
+    const shape = {};
+    for (const field of prop.fields) {
+      shape[field.name] = zodForField(field);
+    }
+    return z.object(shape).strict();
+  }
+  return z.unknown();
+}
+
 function zodForProp(prop) {
   let schema =
     prop.type === "string"
@@ -282,7 +311,7 @@ function zodForProp(prop) {
         : prop.type === "boolean"
           ? z.boolean()
           : prop.type === "array"
-            ? z.array(z.unknown())
+            ? z.array(zodForArrayItems(prop))
             : prop.type === "childList"
               ? z.union([
                   z.array(z.string()),

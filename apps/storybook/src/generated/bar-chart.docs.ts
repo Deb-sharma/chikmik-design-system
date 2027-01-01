@@ -19,7 +19,19 @@ export const barChartDocs = {
       "type": "array",
       "required": false,
       "description": "Points as { x, y }.",
-      "bindable": true
+      "bindable": true,
+      "fields": [
+        {
+          "name": "x",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true
+        }
+      ]
     },
     {
       "name": "state",
