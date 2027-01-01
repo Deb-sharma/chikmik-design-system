@@ -6,7 +6,7 @@ export type DataTableColumn = {
   label: string;
 };
 
-export type DataTableRow = Record<string, string | number>;
+export type DataTableRow = Record<string, string | number | boolean>;
 
 export type DataTableState = "ready" | "loading" | "empty" | "error";
 

@@ -7,12 +7,58 @@ type CatalogDefinition = {
   description?: string;
 };
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
 function fieldList(definition: CatalogDefinition, requiredOnly: boolean): string {
   const names = requiredOnly
     ? (definition.required ?? [])
     : Object.keys(definition.properties ?? {});
   const filtered = names.filter((name) => name !== "id" && name !== "component");
   return filtered.length > 0 ? filtered.join(", ") : "none";
+}
+
+function arraySchema(property: unknown): Record<string, unknown> | undefined {
+  if (!isRecord(property)) return undefined;
+  if (property.type === "array") return property;
+  if (!Array.isArray(property.anyOf)) return undefined;
+  return property.anyOf.find((entry) => isRecord(entry) && entry.type === "array") as
+    | Record<string, unknown>
+    | undefined;
+}
+
+function schemaTypeText(schema: unknown): string {
+  if (!isRecord(schema)) return "unknown";
+  if (typeof schema.type === "string") return schema.type;
+  if (Array.isArray(schema.type)) {
+    return schema.type.filter((entry) => typeof entry === "string").join(", ");
+  }
+  return "unknown";
+}
+
+function itemTypeText(items: unknown): string | undefined {
+  if (!isRecord(items) || Object.keys(items).length === 0) return undefined;
+  if (isRecord(items.properties)) {
+    return Object.entries(items.properties)
+      .map(([name, schema]) => `${name} ${schemaTypeText(schema)}`)
+      .join(", ");
+  }
+  if (items.additionalProperties !== undefined) {
+    return `record of ${schemaTypeText(items.additionalProperties)}`;
+  }
+  return undefined;
+}
+
+function itemTypeLines(definition: CatalogDefinition): string[] {
+  const lines: string[] = [];
+  for (const [name, property] of Object.entries(definition.properties ?? {})) {
+    if (name === "id" || name === "component") continue;
+    const array = arraySchema(property);
+    const text = itemTypeText(array?.items);
+    if (text) lines.push(`${name} items: ${text}`);
+  }
+  return lines;
 }
 
 /**
@@ -33,6 +79,7 @@ export function catalogPrompt(): string {
         name,
         `Required: ${fieldList(definition, true)}`,
         `Properties: ${fieldList(definition, false)}`,
+        ...itemTypeLines(definition),
         definition.description ?? "",
       ].join("\n"),
     );

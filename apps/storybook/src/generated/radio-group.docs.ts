@@ -26,7 +26,19 @@ export const radioGroupDocs = {
       "type": "array",
       "required": true,
       "description": "Options as { value, label }.",
-      "bindable": true
+      "bindable": true,
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ]
     },
     {
       "name": "disabled",

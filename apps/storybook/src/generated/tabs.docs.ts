@@ -26,7 +26,19 @@ export const tabsDocs = {
       "type": "array",
       "required": true,
       "description": "Tabs as { id, label }.",
-      "bindable": true
+      "bindable": true,
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ]
     },
     {
       "name": "children",

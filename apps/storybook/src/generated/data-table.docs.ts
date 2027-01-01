@@ -19,14 +19,27 @@ export const dataTableDocs = {
       "type": "array",
       "required": true,
       "description": "Columns as { key, label }.",
-      "bindable": true
+      "bindable": true,
+      "fields": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ]
     },
     {
       "name": "rows",
       "type": "array",
       "required": false,
       "description": "Rows as objects keyed by column key.",
-      "bindable": true
+      "bindable": true,
+      "item": "record"
     },
     {
       "name": "state",

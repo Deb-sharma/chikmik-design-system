@@ -26,28 +26,76 @@ export const forecastChartDocs = {
       "type": "array",
       "required": false,
       "description": "Actual points as { x, y }.",
-      "bindable": true
+      "bindable": true,
+      "fields": [
+        {
+          "name": "x",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true
+        }
+      ]
     },
     {
       "name": "prediction",
       "type": "array",
       "required": false,
       "description": "Prediction points as { x, y }.",
-      "bindable": true
+      "bindable": true,
+      "fields": [
+        {
+          "name": "x",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true
+        }
+      ]
     },
     {
       "name": "lower",
       "type": "array",
       "required": false,
       "description": "Lower band points as { x, y }.",
-      "bindable": true
+      "bindable": true,
+      "fields": [
+        {
+          "name": "x",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true
+        }
+      ]
     },
     {
       "name": "upper",
       "type": "array",
       "required": false,
       "description": "Upper band points as { x, y }.",
-      "bindable": true
+      "bindable": true,
+      "fields": [
+        {
+          "name": "x",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true
+        }
+      ]
     },
     {
       "name": "errorMessage",

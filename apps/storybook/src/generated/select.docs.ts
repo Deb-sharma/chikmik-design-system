@@ -26,7 +26,19 @@ export const selectDocs = {
       "type": "array",
       "required": true,
       "description": "List of { value, label } options.",
-      "bindable": true
+      "bindable": true,
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ]
     },
     {
       "name": "disabled",

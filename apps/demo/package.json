@@ -14,10 +14,10 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@chikmik/catalog": "0.1.0",
-    "@chikmik/elements": "0.1.0",
+    "@chikmik/catalog": "0.2.0",
+    "@chikmik/elements": "0.2.0",
     "@chikmik/evals": "0.0.0",
-    "@chikmik/tokens": "0.1.0",
+    "@chikmik/tokens": "0.2.0",
     "lit": "^3.3.3"
   },
   "devDependencies": {

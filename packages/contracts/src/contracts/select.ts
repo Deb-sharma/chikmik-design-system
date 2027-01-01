@@ -10,7 +10,17 @@ export const selectContract: ComponentContract = {
   props: [
     { name: "label", type: "string", required: true, description: "Visible label for the control.", bindable: true },
     { name: "value", type: "string", required: false, description: "Currently selected option value.", bindable: true },
-    { name: "options", type: "array", required: true, description: "List of { value, label } options.", bindable: true },
+    {
+      name: "options",
+      type: "array",
+      required: true,
+      description: "List of { value, label } options.",
+      bindable: true,
+      fields: [
+        { name: "value", type: "string", required: true },
+        { name: "label", type: "string", required: true },
+      ],
+    },
     { name: "disabled", type: "boolean", required: false, description: "Disables the control.", bindable: true },
   ],
   events: [

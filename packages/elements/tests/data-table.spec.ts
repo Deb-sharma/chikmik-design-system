@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import type { DataTableState } from "../src/chikmik-data-table.js";
+import type { DataTableRow, DataTableState } from "../src/chikmik-data-table.js";
 
 const columns = [
   { key: "month", label: "Month" },
@@ -15,7 +15,7 @@ const rows = [
 async function mount(
   page: import("@playwright/test").Page,
   state: DataTableState = "ready",
-  tableRows = rows,
+  tableRows: DataTableRow[] = rows,
 ) {
   await page.goto("/packages/elements/tests/fixture.html");
   await page.evaluate(
@@ -50,6 +50,11 @@ test("paging shows the next rows", async ({ page }) => {
 test("empty rows show the empty state", async ({ page }) => {
   await mount(page, "ready", []);
   await expect(page.getByText("No rows")).toBeVisible();
+});
+
+test("boolean cell renders as text", async ({ page }) => {
+  await mount(page, "ready", [{ month: "Jan", sales: true }]);
+  await expect(page.locator("tbody")).toContainText("true");
 });
 
 test("loading and error states are visible", async ({ page }) => {

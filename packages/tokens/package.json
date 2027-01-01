@@ -1,6 +1,6 @@
 {
   "name": "@chikmik/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DTCG design tokens with light and dark themes.",
   "type": "module",
   "publishConfig": {

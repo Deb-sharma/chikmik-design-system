@@ -89,6 +89,78 @@ describe("validator", () => {
     expect(result.errors.some((error) => error.message.includes("region"))).toBe(true);
   });
 
+  it("rejects BarChart points shaped as label and value", () => {
+    const result = validatePayload({
+      components: [
+        {
+          id: "bars",
+          component: "BarChart",
+          title: "Sales",
+          values: { "@path": "/chart/values" },
+        },
+      ],
+      dataModel: {
+        chart: { values: [{ label: "EMEA", value: 10 }] },
+      },
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors.some((error) => error.path.includes("values"))).toBe(true);
+    expect(result.errors.some((error) => error.message.includes("x") && error.message.includes("y"))).toBe(true);
+  });
+
+  it("rejects literal BarChart points shaped as label and value", () => {
+    const result = validatePayload({
+      components: [
+        {
+          id: "bars",
+          component: "BarChart",
+          title: "Sales",
+          values: [{ label: "EMEA", value: 10 }],
+        },
+      ],
+      dataModel: {},
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors.some((error) => error.path.includes("values"))).toBe(true);
+  });
+
+  it("accepts typed BarChart points", () => {
+    expect(
+      validatePayload({
+        components: [
+          {
+            id: "bars",
+            component: "BarChart",
+            title: "Sales",
+            values: { "@path": "/chart/values" },
+          },
+        ],
+        dataModel: {
+          chart: { values: [{ x: "EMEA", y: 10 }] },
+        },
+      }),
+    ).toEqual({ ok: true });
+  });
+
+  it("accepts DataTable rows with string, number, or boolean values", () => {
+    expect(
+      validatePayload({
+        components: [
+          {
+            id: "table",
+            component: "DataTable",
+            label: "Flags",
+            columns: [{ key: "name", label: "Name" }],
+            rows: [{ name: "EMEA", sales: 10, active: true }],
+          },
+        ],
+        dataModel: {},
+      }),
+    ).toEqual({ ok: true });
+  });
+
   it("names an unresolved binding", () => {
     const result = validatePayload({
       components: [{ id: "title", component: "Text", text: { "@path": "/missing" } }],

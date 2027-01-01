@@ -10,7 +10,17 @@ export const radioGroupContract: ComponentContract = {
   props: [
     { name: "label", type: "string", required: true, description: "Group label.", bindable: true },
     { name: "value", type: "string", required: false, description: "Selected option value.", bindable: true },
-    { name: "options", type: "array", required: true, description: "Options as { value, label }.", bindable: true },
+    {
+      name: "options",
+      type: "array",
+      required: true,
+      description: "Options as { value, label }.",
+      bindable: true,
+      fields: [
+        { name: "value", type: "string", required: true },
+        { name: "label", type: "string", required: true },
+      ],
+    },
     { name: "disabled", type: "boolean", required: false, description: "Disables the group.", bindable: true },
     { name: "required", type: "boolean", required: false, description: "Requires a selected option.", bindable: true },
     { name: "name", type: "string", required: false, description: "Form field name.", bindable: false },

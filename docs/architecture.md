@@ -151,7 +151,7 @@ The use and avoid text is written for a model. Example from the Select contract:
 - Storybook docs and stories
 - `packages/catalog/src/generated/core.catalog.json`
 
-The generated catalog is JSON Schema. Each component entry includes the use and avoid description, required props, and bindable fields that accept either a literal or `{ "@path": "/..." }`.
+The generated catalog is JSON Schema. Each component entry includes the use and avoid description, required props, bindable fields that accept either a literal or `{ "@path": "/..." }`, and item types for structured array props such as BarChart `{ x, y }` points.
 
 ## Core catalog
 
@@ -375,6 +375,7 @@ Rules the model must follow:
 - unique UAX #31 ids with no hyphens
 - resolvable child ids
 - resolvable `@path` bindings
+- catalog array item types, including values resolved from bindings
 
 Each error has a `path` and a `message` a model can act on. Example: `Binding "/filters/region" cannot be resolved. Add that path to the data model or pass a literal value.`
 

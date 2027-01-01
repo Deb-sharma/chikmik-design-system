@@ -9,7 +9,17 @@ export const donutChartContract: ComponentContract = {
   },
   props: [
     { name: "title", type: "string", required: true, description: "Chart title.", bindable: true },
-    { name: "slices", type: "array", required: false, description: "Slices as { label, value }.", bindable: true },
+    {
+      name: "slices",
+      type: "array",
+      required: false,
+      description: "Slices as { label, value }.",
+      bindable: true,
+      fields: [
+        { name: "label", type: "string", required: true },
+        { name: "value", type: "number", required: true },
+      ],
+    },
     { name: "state", type: "string", required: false, description: "ready, loading, empty, or error.", bindable: true },
     { name: "errorMessage", type: "string", required: false, description: "Error text when state is error.", bindable: true },
     { name: "tableView", type: "boolean", required: false, description: "Shows the table view.", bindable: true },

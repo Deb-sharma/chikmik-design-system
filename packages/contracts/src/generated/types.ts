@@ -3,7 +3,7 @@
 export type SelectProps = {
   label: string;
   value?: string;
-  options: unknown[];
+  options: Array<{ value: string; label: string }>;
   disabled?: boolean;
 };
 
@@ -21,10 +21,10 @@ export const dateRangeProps = ["label","start","end","disabled"] as const;
 export type ForecastChartProps = {
   title: string;
   state?: string;
-  actuals?: unknown[];
-  prediction?: unknown[];
-  lower?: unknown[];
-  upper?: unknown[];
+  actuals?: Array<{ x: string; y: number }>;
+  prediction?: Array<{ x: string; y: number }>;
+  lower?: Array<{ x: string; y: number }>;
+  upper?: Array<{ x: string; y: number }>;
   errorMessage?: string;
   tableView?: boolean;
 };
@@ -64,8 +64,8 @@ export const buttonProps = ["label","disabled"] as const;
 
 export type DataTableProps = {
   label: string;
-  columns: unknown[];
-  rows?: unknown[];
+  columns: Array<{ key: string; label: string }>;
+  rows?: Array<Record<string, string | number | boolean>>;
   state?: string;
   errorMessage?: string;
   pageSize?: number;
@@ -102,7 +102,7 @@ export const checkboxProps = ["label","checked","disabled","required","name"] as
 export type RadioGroupProps = {
   label: string;
   value?: string;
-  options: unknown[];
+  options: Array<{ value: string; label: string }>;
   disabled?: boolean;
   required?: boolean;
   name?: string;
@@ -113,7 +113,7 @@ export const radioGroupProps = ["label","value","options","disabled","required",
 export type TabsProps = {
   label: string;
   selected?: string;
-  tabs: unknown[];
+  tabs: Array<{ id: string; label: string }>;
   children: string[];
 };
 
@@ -145,7 +145,7 @@ export const iconProps = ["name","label","decorative","size"] as const;
 
 export type BarChartProps = {
   title: string;
-  values?: unknown[];
+  values?: Array<{ x: string; y: number }>;
   state?: string;
   errorMessage?: string;
   tableView?: boolean;
@@ -155,7 +155,7 @@ export const barChartProps = ["title","values","state","errorMessage","tableView
 
 export type DonutChartProps = {
   title: string;
-  slices?: unknown[];
+  slices?: Array<{ label: string; value: number }>;
   state?: string;
   errorMessage?: string;
   tableView?: boolean;

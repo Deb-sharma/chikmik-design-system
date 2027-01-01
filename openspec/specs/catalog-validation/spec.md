@@ -7,7 +7,7 @@ Validates A2UI payloads against the Chikmik core catalog and returns errors a mo
 ## Requirements
 
 ### Requirement: Validator checks catalog payloads
-The validator SHALL check schema, known components, unique component ids, and resolvable bindings. Unknown components, duplicate ids, and unresolved bindings MUST fail validation.
+The validator SHALL check schema, known components, unique component ids, resolvable bindings, and catalog array item types. Unknown components, duplicate ids, unresolved bindings, and array items that do not match the catalog item type MUST fail validation. The validator MUST check both literal arrays and arrays resolved from data-model bindings.
 
 #### Scenario: Unknown component fails
 - **WHEN** a payload names a component that is not in the core catalog
@@ -20,6 +20,18 @@ The validator SHALL check schema, known components, unique component ids, and re
 #### Scenario: Unresolvable binding fails
 - **WHEN** a component binds to a data path that cannot be resolved
 - **THEN** validation fails and the error names the binding path
+
+#### Scenario: BarChart label-value points fail
+- **WHEN** a BarChart binds `values` to data-model points shaped as `{ label, value }`
+- **THEN** validation fails and the error names the BarChart values path and the required `x` and `y` fields
+
+#### Scenario: Typed BarChart points pass
+- **WHEN** a BarChart binds `values` to data-model points shaped as `{ x, y }`
+- **THEN** validation succeeds for those values
+
+#### Scenario: DataTable boolean row values pass
+- **WHEN** a DataTable binds `rows` to records whose values are string, number, or boolean
+- **THEN** validation succeeds for those rows
 
 ### Requirement: Actionable validator errors
 Validator errors SHALL be readable enough for an LLM to correct the payload. Each error MUST identify the problem and the location in the payload.

@@ -1,4 +1,9 @@
-export { componentContractSchema, type ComponentContract, type ComponentProp } from "./schema.js";
+export {
+  componentContractSchema,
+  itemFieldSchema,
+  type ComponentContract,
+  type ComponentProp,
+} from "./schema.js";
 export { selectContract } from "./contracts/select.js";
 export { dateRangeContract } from "./contracts/date-range.js";
 export { forecastChartContract } from "./contracts/forecast-chart.js";
