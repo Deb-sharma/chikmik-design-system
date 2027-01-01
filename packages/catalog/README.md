@@ -23,9 +23,10 @@ npm run build -w @chikmik/catalog
 
 | Export | What it is |
 | --- | --- |
-| `@chikmik/catalog` | Core catalog, adapters, `renderCatalogComponent`, and `renderCatalogTree` |
+| `@chikmik/catalog` | Core catalog, adapters, `renderCatalogComponent`, `renderCatalogTree`, and `mountSurface` |
 | `@chikmik/catalog/catalog-id` | Production `CATALOG_ID` |
 | `@chikmik/catalog/validator` | Node-safe payload validator |
+| `@chikmik/catalog/host` | Node-safe `readSurface`, `catalogPrompt`, `normalizePayload`, and `validatePayload` |
 
 ## Example
 
@@ -67,3 +68,51 @@ console.log(result);
 ```
 
 The validator checks schema, known components, unique ids, and resolvable `@path` bindings. Each error names the payload location and the problem.
+
+## Host helpers
+
+Use `@chikmik/catalog/host` from Node or a browser host. It imports no browser code.
+
+```js
+import { catalogPrompt, normalizePayload, readSurface, validatePayload } from "@chikmik/catalog/host";
+
+const prompt = catalogPrompt();
+const surface = readSurface({
+  components: [
+    { id: "root", component: "Column", children: ["title"] },
+    { id: "title", component: "Text", text: "Sales" },
+  ],
+  dataModel: {},
+});
+const repaired = normalizePayload({
+  components: [{ id: "save", component: "Button", text: "Save" }],
+  dataModel: {},
+});
+
+console.log(prompt.includes("Button"), surface.components.length, validatePayload(repaired));
+```
+
+## Mount a surface
+
+`mountSurface` loads tokens and elements, sets `data-theme` when asked, validates the payload, and replaces the host tree.
+
+```html
+<div id="surface"></div>
+<script type="module">
+  import { mountSurface } from "@chikmik/catalog";
+
+  const result = mountSurface(
+    document.querySelector("#surface"),
+    {
+      components: [
+        { id: "root", component: "Column", children: ["title"] },
+        { id: "title", component: "Text", text: "Sales" },
+      ],
+      dataModel: {},
+    },
+    { theme: "light" },
+  );
+
+  console.log(result);
+</script>
+```

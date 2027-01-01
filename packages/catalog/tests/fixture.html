@@ -5,9 +5,10 @@
     <title>Chikmik catalog fixture</title>
     <link rel="stylesheet" href="/packages/tokens/dist/css/tokens.css" />
     <script type="module">
-      import { renderCatalogComponent, renderCatalogTree } from "/packages/catalog/dist/bundle.js";
+      import { mountSurface, renderCatalogComponent, renderCatalogTree } from "/packages/catalog/dist/bundle.js";
       window.renderCatalogComponent = renderCatalogComponent;
       window.renderCatalogTree = renderCatalogTree;
+      window.mountSurface = mountSurface;
     </script>
   </head>
   <body>

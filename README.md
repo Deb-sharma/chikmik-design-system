@@ -61,7 +61,7 @@ Open http://127.0.0.1:4178. The demo includes sales, security, chat, saved repor
 | `packages/tokens` | `@chikmik/tokens` | DTCG tokens, themes, generated CSS and TS. Publishable `0.1.0`. |
 | `packages/contracts` | `@chikmik/contracts` | Contracts and generators for the core set. Publishable `0.1.0`. |
 | `packages/elements` | `@chikmik/elements` | Core elements, including KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart. Publishable `0.1.0`. |
-| `packages/catalog` | `@chikmik/catalog` | Core catalog, adapters, and `@chikmik/catalog/validator`. `catalogId` is in `packages/catalog/src/catalog-id.ts`. Publishable `0.1.0`. |
+| `packages/catalog` | `@chikmik/catalog` | Core catalog, adapters, `@chikmik/catalog/validator`, `@chikmik/catalog/host`, and `mountSurface`. `catalogId` is in `packages/catalog/src/catalog-id.ts`. Publishable `0.1.0`. |
 | `apps/storybook` | `@chikmik/storybook` | Token reference and generated component pages. Private. |
 | `apps/demo` | `@chikmik/demo` | Sales, security, chat, saved report, gallery, inspector, optional live mode. Private. |
 | `evals` | `@chikmik/evals` | Golden prompts and a runner that reports first-try validity and pass rate. Private. |
@@ -77,7 +77,7 @@ import "@chikmik/tokens/css";
 import "@chikmik/elements";
 ```
 
-For generated screens, also install `@chikmik/catalog` and follow `docs/use-catalog-in-an-app.md`.
+For generated screens, also install `@chikmik/catalog` and follow `docs/use-catalog-in-an-app.md`. A host can read, prompt, repair, and mount a surface with `@chikmik/catalog/host` and `mountSurface`.
 
 ## Theming
 

@@ -29,3 +29,4 @@ export {
   ChikmikA2uiTabs,
 } from "./adapters-phase4.js";
 export { coreCatalog } from "./core-catalog.js";
+export { mountSurface, type MountSurfaceOptions } from "./mount-surface.js";
