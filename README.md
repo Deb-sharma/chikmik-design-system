@@ -86,14 +86,17 @@ cd chikmik-design-system
 npm install
 ```
 
-Then open the two local apps:
+Then open the local apps:
 
 ```bash
 npm run storybook   # http://127.0.0.1:6006
 npm run demo        # http://127.0.0.1:4178
+npm run starter     # http://127.0.0.1:4179
 ```
 
-Storybook is the component and token reference. The demo is the reference host: sales, security, chat, saved report, gallery, and an inspector.
+Storybook is the component and token reference. The demo is the reference host: sales, security, chat, saved report, gallery, and an inspector. The starter is a vanilla product form that imports published-style package exports.
+
+Hosted Storybook, after GitHub Pages is enabled for this repository: [https://deb-sharma.github.io/chikmik-design-system/](https://deb-sharma.github.io/chikmik-design-system/).
 
 ### Install the published libraries
 
@@ -172,6 +175,13 @@ import "@chikmik/tokens/css";
 import "@chikmik/elements";
 ```
 
+Import one element when the app needs only that control:
+
+```ts
+import "@chikmik/tokens/css";
+import "@chikmik/elements/select";
+```
+
 ### 2. Set the theme
 
 ```html
@@ -185,7 +195,7 @@ Use `data-theme="light"` or `data-theme="dark"` on `document.documentElement` or
 ```html
 <link rel="stylesheet" href="node_modules/@chikmik/tokens/dist/css/tokens.css" />
 <script type="module">
-  import "@chikmik/elements";
+  import "@chikmik/elements/select";
 
   const select = document.createElement("chikmik-select");
   select.label = "Region";
@@ -432,6 +442,7 @@ The core catalog is self-contained. Catalog component ids contain no hyphens. Ad
 | Content | `KpiTile` | `chikmik-kpi-tile` | One labelled metric |
 | Content | `Alert` | `chikmik-alert` | A short status message |
 | Input | `Select` | `chikmik-select` | One value from a short labelled list |
+| Input | `TextField` | `chikmik-text-field` | One labelled free-text value |
 | Input | `DateRange` | `chikmik-date-range` | A start date and an end date |
 | Input | `Checkbox` | `chikmik-checkbox` | One labelled on or off choice |
 | Input | `RadioGroup` | `chikmik-radio-group` | One labelled option from a short list |
@@ -556,6 +567,7 @@ Deeper design notes: [`docs/architecture.md`](docs/architecture.md). Decision re
 | `packages/catalog` | `@chikmik/catalog` | Core catalog, adapters, validator, host helpers, `mountSurface`. Publishable `0.3.0`. |
 | `apps/storybook` | `@chikmik/storybook` | Token reference and generated component pages. Private. |
 | `apps/demo` | `@chikmik/demo` | Reference host. Private. |
+| `apps/starter` | `@chikmik/starter` | Vanilla product form using public package exports. Private. |
 | `evals` | `@chikmik/evals` | Golden prompts and a first-try validity runner. Private. |
 
 ### Public exports
@@ -567,6 +579,7 @@ Deeper design notes: [`docs/architecture.md`](docs/architecture.md). Decision re
 | `@chikmik/tokens/reference` | Token reference JSON |
 | `@chikmik/contracts` | Contract schema, published contracts, generated prop types |
 | `@chikmik/elements` | All core custom elements and their event detail types |
+| `@chikmik/elements/select` | One element entry, for example Select. Other elements use the same pattern, such as `@chikmik/elements/text-field` |
 | `@chikmik/catalog` | Core catalog, adapters, `renderCatalogComponent`, `renderCatalogTree`, `mountSurface` |
 | `@chikmik/catalog/catalog-id` | Production `CATALOG_ID` |
 | `@chikmik/catalog/validator` | Node-safe `validatePayload` |
@@ -592,6 +605,7 @@ The production catalog id lives only in `packages/catalog/src/catalog-id.ts`.
 | `npm run build:storybook` | Build the static Storybook |
 | `npm run demo` | Start the demo at http://127.0.0.1:4178 |
 | `npm run demo:live` | Start the demo with optional live model mode |
+| `npm run starter` | Start the vanilla starter at http://127.0.0.1:4179 |
 | `npm run evals` | Run catalog evals, or skip cleanly when no key is set |
 | `npm run changeset` | Record a version bump for the next release |
 | `npm run version` | Apply pending Changesets and bump package versions |
@@ -622,7 +636,7 @@ npm run build:storybook
 
 ## Contribute
 
-Chikmik is preparing for a wider open source audience. Issues and pull requests on [GitHub](https://github.com/Deb-sharma/chikmik-design-system) are the way in. Land work on `main` through a pull request with green CI.
+Issues and pull requests on [GitHub](https://github.com/Deb-sharma/chikmik-design-system) are the way in. Land work on `main` through a pull request with green CI. Full notes: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ### First contribution loop
 
@@ -713,7 +727,7 @@ These items are designed for, and still later work:
 - MCP App wrapper around the renderer
 - Application backends, auth, and real data queries
 
-A project license file is not in the repository yet. Vendored Icon glyphs include a Lucide subset under the ISC license in [`packages/elements/LICENSE.lucide.txt`](packages/elements/LICENSE.lucide.txt).
+Chikmik is MIT licensed. See [`LICENSE`](LICENSE). Vendored Icon glyphs include a Lucide subset under the ISC license in [`packages/elements/LICENSE.lucide.txt`](packages/elements/LICENSE.lucide.txt).
 
 ---
 
@@ -786,7 +800,10 @@ No. Unset `CHIKMIK_EVAL_API_KEY` and `npm run evals` skips cleanly. Unit tests s
 | [`packages/elements/README.md`](packages/elements/README.md) | You are mounting Lit elements |
 | [`packages/catalog/README.md`](packages/catalog/README.md) | You are using the catalog, validator, or host helpers |
 | [`apps/demo/README.md`](apps/demo/README.md) | You are running the reference host |
+| [`apps/starter/README.md`](apps/starter/README.md) | You are running the vanilla product starter |
 | [`evals/README.md`](evals/README.md) | You are running golden prompts |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | You are opening a pull request |
+| [`SECURITY.md`](SECURITY.md) | You are reporting a vulnerability |
 
 ---
 

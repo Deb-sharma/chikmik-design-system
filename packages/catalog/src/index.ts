@@ -27,6 +27,7 @@ export {
   ChikmikA2uiModal,
   ChikmikA2uiRadioGroup,
   ChikmikA2uiTabs,
+  ChikmikA2uiTextField,
 } from "./adapters-phase4.js";
 export { coreCatalog } from "./core-catalog.js";
 export { mountSurface, type MountSurfaceOptions } from "./mount-surface.js";

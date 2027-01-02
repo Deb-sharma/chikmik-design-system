@@ -1,5 +1,6 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { setRequiredValidity } from "./form-association.js";
 
 export type SelectOption = {
   value: string;
@@ -63,18 +64,45 @@ export class ChikmikSelect extends LitElement {
   @property({ type: Boolean })
   disabled = false;
 
+  @property({ type: Boolean })
+  required = false;
+
   #internals = this.attachInternals();
+  #defaultValue = "";
+  #defaultsReady = false;
+
+  protected firstUpdated(): void {
+    this.#defaultValue = this.value;
+    this.#defaultsReady = true;
+    this.#syncForm();
+  }
 
   protected updated(): void {
-    this.#internals.setFormValue(this.value);
+    this.#syncForm();
     const select = this.renderRoot.querySelector("select");
     if (select && select.value !== this.value) select.value = this.value;
+  }
+
+  formResetCallback(): void {
+    this.value = this.#defaultsReady ? this.#defaultValue : "";
+    this.#syncForm();
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
+  #syncForm(): void {
+    this.#internals.setFormValue(this.value);
+    const missing = this.required && this.value === "";
+    const select = this.renderRoot.querySelector("select");
+    setRequiredValidity(this.#internals, missing, `${this.label || "Field"} is required`, select);
   }
 
   #onChange(event: Event): void {
     const select = event.target as HTMLSelectElement;
     this.value = select.value;
-    this.#internals.setFormValue(this.value);
+    this.#syncForm();
     this.dispatchEvent(
       new CustomEvent<SelectChangeDetail>("change", {
         detail: { value: this.value },
@@ -88,7 +116,13 @@ export class ChikmikSelect extends LitElement {
     return html`
       <label>
         <span>${this.label}</span>
-        <select .value=${this.value} ?disabled=${this.disabled} @change=${this.#onChange}>
+        <select
+          name=${this.name}
+          .value=${this.value}
+          ?disabled=${this.disabled}
+          ?required=${this.required}
+          @change=${this.#onChange}
+        >
           ${this.options.map(
             (option) => html`<option value=${option.value}>${option.label}</option>`,
           )}

@@ -1,5 +1,6 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { setRequiredValidity } from "./form-association.js";
 
 export type DateRangeChangeDetail = {
   start: string;
@@ -66,10 +67,40 @@ export class ChikmikDateRange extends LitElement {
   @property({ type: Boolean })
   disabled = false;
 
+  @property({ type: Boolean })
+  required = false;
+
   #internals = this.attachInternals();
+  #defaultStart = "";
+  #defaultEnd = "";
+  #defaultsReady = false;
+
+  protected firstUpdated(): void {
+    this.#defaultStart = this.start;
+    this.#defaultEnd = this.end;
+    this.#defaultsReady = true;
+    this.#syncForm();
+  }
 
   protected updated(): void {
+    this.#syncForm();
+  }
+
+  formResetCallback(): void {
+    this.start = this.#defaultsReady ? this.#defaultStart : "";
+    this.end = this.#defaultsReady ? this.#defaultEnd : "";
+    this.#syncForm();
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
+  #syncForm(): void {
     this.#internals.setFormValue(`${this.start}/${this.end}`);
+    const missing = this.required && (!this.start || !this.end);
+    const input = this.renderRoot.querySelector("input");
+    setRequiredValidity(this.#internals, missing, `${this.label || "Field"} is required`, input);
   }
 
   #emit(): void {

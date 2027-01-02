@@ -2,6 +2,7 @@
   "name": "@chikmik/tokens",
   "version": "0.3.0",
   "description": "DTCG design tokens with light and dark themes.",
+  "license": "MIT",
   "type": "module",
   "publishConfig": {
     "access": "public"
@@ -23,7 +24,8 @@
   "files": [
     "dist",
     "tokens",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "node ./scripts/build.mjs && tsc -p tsconfig.build.json",

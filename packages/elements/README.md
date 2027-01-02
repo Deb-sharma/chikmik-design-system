@@ -22,14 +22,17 @@ Import `@chikmik/tokens/css` and set `data-theme` on the page or surface.
 
 | Export | What it is |
 | --- | --- |
-| `@chikmik/elements` | Select, DateRange, ForecastChart, Row, Column, Card, Text, Button, DataTable, KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart |
+| `@chikmik/elements` | All core custom elements and their event detail types |
+| `@chikmik/elements/select` | Select only. Other elements use the same pattern, such as `@chikmik/elements/text-field` and `@chikmik/elements/button` |
+
+Published elements: Select, TextField, DateRange, ForecastChart, Row, Column, Card, Text, Button, DataTable, KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart.
 
 ## Example
 
 ```html
 <link rel="stylesheet" href="node_modules/@chikmik/tokens/dist/css/tokens.css" />
 <script type="module">
-  import "@chikmik/elements";
+  import "@chikmik/elements/select";
 
   const select = document.createElement("chikmik-select");
   select.label = "Region";

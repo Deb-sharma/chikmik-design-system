@@ -119,10 +119,32 @@ export class ChikmikForm extends LitElement {
     return messages;
   }
 
+  #onSlotClick(event: Event): void {
+    const button = event
+      .composedPath()
+      .find((node) => node instanceof HTMLElement && node.localName === "chikmik-button") as
+      | (HTMLElement & { type?: string; disabled?: boolean })
+      | undefined;
+    if (!button || button.disabled) return;
+    if (button.type === "submit") {
+      event.preventDefault();
+      this.#submit(event);
+    }
+    if (button.type === "reset") {
+      event.preventDefault();
+      this.#reset();
+    }
+  }
+
   #submit(event: Event): void {
     event.preventDefault();
     this.#rememberDefaults();
     this.errors = this.#validate();
+    for (const field of this.#fields()) {
+      if (field.required && this.errors.some((message) => message.startsWith(field.label || field.name || "Field"))) {
+        (field as HTMLElement & { invalid?: boolean }).invalid = true;
+      }
+    }
     if (this.errors.length) return;
     this.dispatchEvent(
       new CustomEvent<FormSubmitDetail>("submit", {
@@ -161,7 +183,7 @@ export class ChikmikForm extends LitElement {
             ${this.errors.map((message) => html`<li>${message}</li>`)}
           </ul>`
         : null}
-      <slot @slotchange=${() => this.#rememberDefaults()}></slot>
+      <slot @slotchange=${() => this.#rememberDefaults()} @click=${this.#onSlotClick}></slot>
       <div class="actions">
         <button type="submit">Submit</button>
         <button type="reset">Reset</button>

@@ -1,6 +1,6 @@
 # @chikmik/catalog
 
-Self-contained A2UI core catalog and adapters for Select, DateRange, ForecastChart, Row, Column, Card, Text, Button, DataTable, KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart. The catalog does not register the A2UI basic catalog. Modal opens only after a user activates the trigger. Icon accepts a name from the fixed list.
+Self-contained A2UI core catalog and adapters for Select, TextField, DateRange, ForecastChart, Row, Column, Card, Text, Button, DataTable, KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart. The catalog does not register the A2UI basic catalog. Modal opens only after a user activates the trigger. Icon accepts a name from the fixed list.
 
 The production `catalogId` is `https://chikmik.com/catalogs/core/v1`. It lives only in `src/catalog-id.ts`.
 

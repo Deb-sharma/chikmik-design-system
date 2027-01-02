@@ -134,6 +134,13 @@ BarChart and DonutChart SHALL render series from properties, handle `loading`, `
 - **WHEN** a user switches DonutChart to table view
 - **THEN** the same values are available as a text table
 
+### Requirement: TextField behaviour
+TextField SHALL be form-associated, keyboard operable, and labelled. Changing the value MUST emit a typed event that bubbles and crosses shadow boundaries.
+
+#### Scenario: Keyboard changes TextField value
+- **WHEN** a keyboard user types in TextField
+- **THEN** the value updates and a change event is emitted
+
 ### Requirement: DataTable row primitive values
 DataTable SHALL accept row values that are string, number, or boolean. Cell values MUST render as text.
 

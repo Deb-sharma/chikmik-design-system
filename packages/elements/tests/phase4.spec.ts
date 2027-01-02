@@ -126,6 +126,11 @@ test("Form submit collects every slotted input and reset restores defaults", asy
   await page.evaluate(() => {
     const form = document.createElement("chikmik-form");
     form.label = "Filters";
+    const account = document.createElement("chikmik-text-field");
+    account.label = "Account name";
+    account.name = "account";
+    account.value = "Northwind";
+    account.required = true;
     const select = document.createElement("chikmik-select");
     select.label = "Region";
     select.name = "region";
@@ -151,7 +156,7 @@ test("Form submit collects every slotted input and reset restores defaults", asy
       { value: "direct", label: "Direct" },
       { value: "partner", label: "Partner" },
     ];
-    form.append(select, range, box, radios);
+    form.append(account, select, range, box, radios);
     document.querySelector("#root")!.append(form);
   });
   await page.getByRole("button", { name: "Submit" }).click();
@@ -168,6 +173,7 @@ test("Form submit collects every slotted input and reset restores defaults", asy
   );
   await page.getByRole("button", { name: "Submit" }).click();
   await expect(values).resolves.toMatchObject({
+    account: "Northwind",
     region: "amer",
     period: "2026-07-01/2026-12-31",
     forecast: "on",
@@ -176,6 +182,22 @@ test("Form submit collects every slotted input and reset restores defaults", asy
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(page.locator("chikmik-select select")).toHaveValue("emea");
   await expect(page.getByRole("checkbox", { name: "Include forecast" })).not.toBeChecked();
+});
+
+test("Form reports an empty required TextField", async ({ page }) => {
+  await page.goto("/packages/elements/tests/fixture.html");
+  await page.evaluate(() => {
+    const form = document.createElement("chikmik-form");
+    form.label = "Account";
+    const account = document.createElement("chikmik-text-field");
+    account.label = "Account name";
+    account.name = "account";
+    account.required = true;
+    form.append(account);
+    document.querySelector("#root")!.append(form);
+  });
+  await page.getByRole("button", { name: "Submit" }).click();
+  await expect(page.getByText("Account name is required")).toBeVisible();
 });
 
 test("Form inside Modal can submit and the dialog can close", async ({ page }) => {

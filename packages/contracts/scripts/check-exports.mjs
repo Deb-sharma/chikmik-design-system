@@ -35,6 +35,7 @@ for (const file of publicFiles) {
 
 const described = [
   path.join(repo, "packages/elements/src/chikmik-select.ts"),
+  path.join(repo, "packages/elements/src/chikmik-text-field.ts"),
   path.join(repo, "packages/elements/src/chikmik-date-range.ts"),
   path.join(repo, "packages/elements/src/chikmik-forecast-chart.ts"),
   path.join(repo, "packages/elements/src/chikmik-row.ts"),

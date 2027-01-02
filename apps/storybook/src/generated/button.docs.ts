@@ -15,6 +15,13 @@ export const buttonDocs = {
       "bindable": true
     },
     {
+      "name": "type",
+      "type": "string",
+      "required": false,
+      "description": "Button type: button, submit, or reset.",
+      "bindable": false
+    },
+    {
       "name": "disabled",
       "type": "boolean",
       "required": false,

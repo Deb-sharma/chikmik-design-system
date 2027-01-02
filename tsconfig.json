@@ -24,6 +24,7 @@
     { "path": "./packages/catalog" },
     { "path": "./apps/storybook" },
     { "path": "./apps/demo" },
+    { "path": "./apps/starter" },
     { "path": "./evals" }
   ]
 }

@@ -1,5 +1,6 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { setRequiredValidity } from "./form-association.js";
 
 export type CheckboxChangeDetail = { checked: boolean };
 
@@ -45,14 +46,42 @@ export class ChikmikCheckbox extends LitElement {
   required = false;
 
   #internals = this.attachInternals();
+  #defaultChecked = false;
+  #defaultsReady = false;
+
+  protected firstUpdated(): void {
+    this.#defaultChecked = this.checked;
+    this.#defaultsReady = true;
+    this.#syncForm();
+  }
 
   protected updated(): void {
+    this.#syncForm();
+  }
+
+  formResetCallback(): void {
+    this.checked = this.#defaultsReady ? this.#defaultChecked : false;
+    this.#syncForm();
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
+  #syncForm(): void {
     this.#internals.setFormValue(this.checked ? "on" : null);
+    const input = this.renderRoot.querySelector("input");
+    setRequiredValidity(
+      this.#internals,
+      this.required && !this.checked,
+      `${this.label || "Field"} is required`,
+      input,
+    );
   }
 
   #onChange(event: Event): void {
     this.checked = (event.target as HTMLInputElement).checked;
-    this.#internals.setFormValue(this.checked ? "on" : null);
+    this.#syncForm();
     this.dispatchEvent(
       new CustomEvent<CheckboxChangeDetail>("change", {
         detail: { checked: this.checked },

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Open source, machine-readable design system for consoles, UIs, and AI-composed screens.",
+  "license": "MIT",
   "workspaces": [
     "packages/*",
     "apps/*",
@@ -19,6 +20,7 @@
     "storybook": "npm run storybook -w @chikmik/storybook",
     "demo": "npm run dev -w @chikmik/demo",
     "demo:live": "npm run demo:live -w @chikmik/demo",
+    "starter": "npm run dev -w @chikmik/starter",
     "evals": "npm run build:tokens && npm run generate && npm run build -w @chikmik/elements && npm run build -w @chikmik/catalog && npm run evals -w @chikmik/evals",
     "changeset": "changeset",
     "version": "changeset version",

@@ -4,10 +4,24 @@ export type SelectProps = {
   label: string;
   value?: string;
   options: Array<{ value: string; label: string }>;
+  name?: string;
+  required?: boolean;
   disabled?: boolean;
 };
 
-export const selectProps = ["label","value","options","disabled"] as const;
+export const selectProps = ["label","value","options","name","required","disabled"] as const;
+
+export type TextFieldProps = {
+  label: string;
+  value?: string;
+  name?: string;
+  type?: string;
+  placeholder?: string;
+  required?: boolean;
+  disabled?: boolean;
+};
+
+export const textFieldProps = ["label","value","name","type","placeholder","required","disabled"] as const;
 
 export type DateRangeProps = {
   label: string;
@@ -57,10 +71,11 @@ export const textProps = ["text"] as const;
 
 export type ButtonProps = {
   label: string;
+  type?: string;
   disabled?: boolean;
 };
 
-export const buttonProps = ["label","disabled"] as const;
+export const buttonProps = ["label","type","disabled"] as const;
 
 export type DataTableProps = {
   label: string;

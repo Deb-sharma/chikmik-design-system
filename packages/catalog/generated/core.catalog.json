@@ -91,6 +91,30 @@
           ],
           "description": "List of { value, label } options."
         },
+        "name": {
+          "description": "Form field name.",
+          "type": "string"
+        },
+        "required": {
+          "description": "Requires a selected value.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
         "disabled": {
           "description": "Disables the control.",
           "anyOf": [
@@ -119,7 +143,141 @@
         "options"
       ],
       "additionalProperties": false,
-      "description": "Use Select when a person must choose one value from a short labelled list, such as a region or status filter. Do not use Select for free text, multi-select, or a date range. Use DateRange for start and end dates."
+      "description": "Use Select when a person must choose one value from a short labelled list, such as a region or status filter. Do not use Select for free text, multi-select, or a date range. Use TextField for free text and DateRange for start and end dates."
+    },
+    "TextField": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "component": {
+          "type": "string",
+          "const": "TextField"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Visible label for the control."
+        },
+        "value": {
+          "description": "Current text value.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "name": {
+          "description": "Form field name.",
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "email",
+            "password",
+            "search"
+          ],
+          "description": "Input type: text, email, password, or search."
+        },
+        "placeholder": {
+          "description": "Hint shown when the value is empty.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "required": {
+          "description": "Requires a non-empty value.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "disabled": {
+          "description": "Disables the control.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "@path"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "Use TextField when a person must enter one labelled free-text value, such as a search query or account name. Do not use TextField for a date range, one value from a list, or long multi-line copy. Use DateRange, Select, or a later Textarea for those."
     },
     "DateRange": {
       "type": "object",
@@ -653,6 +811,15 @@
             }
           ],
           "description": "Visible button label."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "button",
+            "submit",
+            "reset"
+          ],
+          "description": "Button type: button, submit, or reset."
         },
         "disabled": {
           "description": "Disables the button.",
@@ -1909,6 +2076,9 @@
       "oneOf": [
         {
           "$ref": "#/components/Select"
+        },
+        {
+          "$ref": "#/components/TextField"
         },
         {
           "$ref": "#/components/DateRange"
