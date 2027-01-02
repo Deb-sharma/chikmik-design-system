@@ -43,7 +43,7 @@ Chikmik is an open source design system you can use in a console or any other UI
 Elements receive data through properties. Hosts own fetching, routing, auth, and model calls.
 
 **Catalog id:** `https://chikmik.com/catalogs/core/v1`  
-**Current library version:** `0.3.0`  
+**Current library version:** `0.4.0`  
 Catalog v1 is independent of the npm package version.
 
 ---
@@ -114,10 +114,10 @@ Published packages:
 
 | Package | npm | Role |
 | --- | --- | --- |
-| [`@chikmik/tokens`](https://www.npmjs.com/package/@chikmik/tokens) | `0.3.0` | DTCG tokens, light and dark CSS, TypeScript constants |
-| [`@chikmik/contracts`](https://www.npmjs.com/package/@chikmik/contracts) | `0.3.0` | Zod contracts and generators |
-| [`@chikmik/elements`](https://www.npmjs.com/package/@chikmik/elements) | `0.3.0` | A2UI-free Lit elements |
-| [`@chikmik/catalog`](https://www.npmjs.com/package/@chikmik/catalog) | `0.3.0` | Core catalog, adapters, host helpers, validator |
+| [`@chikmik/tokens`](https://www.npmjs.com/package/@chikmik/tokens) | `0.4.0` | DTCG tokens, light and dark CSS, TypeScript constants |
+| [`@chikmik/contracts`](https://www.npmjs.com/package/@chikmik/contracts) | `0.4.0` | Zod contracts and generators |
+| [`@chikmik/elements`](https://www.npmjs.com/package/@chikmik/elements) | `0.4.0` | A2UI-free Lit elements |
+| [`@chikmik/catalog`](https://www.npmjs.com/package/@chikmik/catalog) | `0.4.0` | Core catalog, adapters, host helpers, validator |
 
 ---
 
@@ -561,10 +561,10 @@ Deeper design notes: [`docs/architecture.md`](docs/architecture.md). Decision re
 
 | Path | Package | Status |
 | --- | --- | --- |
-| `packages/tokens` | `@chikmik/tokens` | DTCG 2025.10 tokens, themes, generated CSS and TS. Publishable `0.3.0`. |
-| `packages/contracts` | `@chikmik/contracts` | Contracts and generators for the core set. Publishable `0.3.0`. |
-| `packages/elements` | `@chikmik/elements` | Core Lit elements. Publishable `0.3.0`. |
-| `packages/catalog` | `@chikmik/catalog` | Core catalog, adapters, validator, host helpers, `mountSurface`. Publishable `0.3.0`. |
+| `packages/tokens` | `@chikmik/tokens` | DTCG 2025.10 tokens, themes, generated CSS and TS. Publishable `0.4.0`. |
+| `packages/contracts` | `@chikmik/contracts` | Contracts and generators for the core set. Publishable `0.4.0`. |
+| `packages/elements` | `@chikmik/elements` | Core Lit elements. Publishable `0.4.0`. |
+| `packages/catalog` | `@chikmik/catalog` | Core catalog, adapters, validator, host helpers, `mountSurface`. Publishable `0.4.0`. |
 | `apps/storybook` | `@chikmik/storybook` | Token reference and generated component pages. Private. |
 | `apps/demo` | `@chikmik/demo` | Reference host. Private. |
 | `apps/starter` | `@chikmik/starter` | Vanilla product form using public package exports. Private. |
@@ -704,12 +704,12 @@ Known product notes:
 
 ## Release
 
-`main` is the release branch. The four libraries publish together. Current published version: `0.3.0`.
+`main` is the release branch. The four libraries publish together. Current published version: `0.4.0`.
 
 1. Land the change on `main` with green CI.
 2. Run `npx changeset` for user-facing changes.
 3. Run `npm run version` and `npm install`, then commit the version bump.
-4. Tag the release commit, for example `v0.3.0`.
+4. Tag the release commit, for example `v0.4.0`.
 5. Log in to npm, then run `npm run release`.
 
 `@chikmik/storybook`, `@chikmik/demo`, and `@chikmik/evals` are private.
