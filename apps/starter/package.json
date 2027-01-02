@@ -12,8 +12,8 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@chikmik/elements": "0.3.0",
-    "@chikmik/tokens": "0.3.0"
+    "@chikmik/elements": "0.4.0",
+    "@chikmik/tokens": "0.4.0"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

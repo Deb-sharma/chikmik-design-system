@@ -1,5 +1,16 @@
 # @chikmik/elements
 
+## 0.4.0
+
+### Minor Changes
+
+- 23c221b: Add TextField, per-component element exports, and form association fixes so a product can build a real form.
+
+### Patch Changes
+
+- Updated dependencies [23c221b]
+  - @chikmik/tokens@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@chikmik/tokens",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "DTCG design tokens with light and dark themes.",
   "license": "MIT",
   "type": "module",
