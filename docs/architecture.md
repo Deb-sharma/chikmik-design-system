@@ -163,7 +163,7 @@ Published components:
 | --- | --- |
 | Layout | Row, Column, Card |
 | Content | Text, Icon, KpiTile, Alert |
-| Input | Select, DateRange, Checkbox, RadioGroup, Button, Form |
+| Input | Select, TextField, DateRange, Checkbox, RadioGroup, Button, Form |
 | Structure | Tabs, Modal |
 | Data | DataTable, ForecastChart, BarChart, DonutChart |
 
@@ -355,7 +355,7 @@ A valid payload is either a `{ components, dataModel }` object or A2UI 1.0 messa
 
 Rules the model must follow:
 
-- Use only core catalog names: `Select`, `DateRange`, `ForecastChart`, `Row`, `Column`, `Card`, `Text`, `Button`, `DataTable`, `KpiTile`, `Alert`, `Checkbox`, `RadioGroup`, `Tabs`, `Modal`, `Form`, `Icon`, `BarChart`, `DonutChart`.
+- Use only core catalog names: `Select`, `TextField`, `DateRange`, `ForecastChart`, `Row`, `Column`, `Card`, `Text`, `Button`, `DataTable`, `KpiTile`, `Alert`, `Checkbox`, `RadioGroup`, `Tabs`, `Modal`, `Form`, `Icon`, `BarChart`, `DonutChart`.
 - Give every component a unique id with no hyphens. Trees start at `root` unless the host says otherwise.
 - Bind live host values with `@path`. Use a literal only for static copy.
 - Do not invent components such as `Sparkline`.

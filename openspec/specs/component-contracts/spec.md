@@ -41,6 +41,13 @@ Row, Column, Card, Text, Button, and DataTable SHALL each have one contract with
 ### Requirement: Contracts for remaining core components
 KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart SHALL each have one contract with the same required fields as other published components. Types, docs, and catalog entries MUST be generated from those contracts.
 
+### Requirement: TextField contract
+TextField SHALL have one contract with the same required fields as other published components. Types, docs, and catalog entries MUST be generated from that contract.
+
+#### Scenario: TextField contract exists
+- **WHEN** a reader opens the TextField contract
+- **THEN** name, tag, usage guidance, props, events, tokens, states, and examples are present
+
 #### Scenario: Modal contract exists
 - **WHEN** a reader opens the Modal contract
 - **THEN** name, tag, usage guidance, props, events, tokens, states, and examples are present

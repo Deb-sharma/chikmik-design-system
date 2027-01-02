@@ -64,7 +64,7 @@ export const Default: StoryObj = {
 },
   render: (args) => html`<chikmik-form
     label=${args.label ?? ""}
-  ><chikmik-checkbox label="Include forecast" name="forecast"></chikmik-checkbox></chikmik-form>`,
+  ><chikmik-text-field label="Account name" name="account" value="Northwind"></chikmik-text-field><chikmik-checkbox label="Include forecast" name="forecast"></chikmik-checkbox></chikmik-form>`,
 };
 
 export const Invalid: StoryObj = {
@@ -77,5 +77,5 @@ export const Invalid: StoryObj = {
 },
   render: (args) => html`<chikmik-form
     label=${args.label ?? ""}
-  ><chikmik-checkbox label="Include forecast" name="forecast"></chikmik-checkbox></chikmik-form>`,
+  ><chikmik-text-field label="Account name" name="account" value="Northwind"></chikmik-text-field><chikmik-checkbox label="Include forecast" name="forecast"></chikmik-checkbox></chikmik-form>`,
 };

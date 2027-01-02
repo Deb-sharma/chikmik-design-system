@@ -2,6 +2,7 @@
   "name": "@chikmik/contracts",
   "version": "0.3.0",
   "description": "Machine-readable component contracts and generators.",
+  "license": "MIT",
   "type": "module",
   "publishConfig": {
     "access": "public"
@@ -19,7 +20,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

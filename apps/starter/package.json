@@ -1,0 +1,22 @@
+{
+  "name": "@chikmik/starter",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vanilla product form that consumes public Chikmik package exports.",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:deps && vite --host 127.0.0.1 --port 4179",
+    "build": "npm run build:deps && vite build",
+    "build:deps": "npm run build -w @chikmik/tokens && npm run build -w @chikmik/elements",
+    "preview": "vite preview --host 127.0.0.1 --port 4179",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@chikmik/elements": "0.3.0",
+    "@chikmik/tokens": "0.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

@@ -5,6 +5,7 @@ export {
   type ComponentProp,
 } from "./schema.js";
 export { selectContract } from "./contracts/select.js";
+export { textFieldContract } from "./contracts/text-field.js";
 export { dateRangeContract } from "./contracts/date-range.js";
 export { forecastChartContract } from "./contracts/forecast-chart.js";
 export { rowContract } from "./contracts/row.js";
@@ -42,6 +43,7 @@ export {
   rowProps,
   selectProps,
   tabsProps,
+  textFieldProps,
   textProps,
 } from "./generated/types.js";
 
@@ -64,9 +66,11 @@ import { rowContract } from "./contracts/row.js";
 import { selectContract } from "./contracts/select.js";
 import { tabsContract } from "./contracts/tabs.js";
 import { textContract } from "./contracts/text.js";
+import { textFieldContract } from "./contracts/text-field.js";
 
 export const contracts = [
   selectContract,
+  textFieldContract,
   dateRangeContract,
   forecastChartContract,
   rowContract,

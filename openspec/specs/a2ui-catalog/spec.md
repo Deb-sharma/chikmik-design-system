@@ -52,6 +52,13 @@ The core catalog SHALL include generated entries and adapters for Row, Column, C
 ### Requirement: Catalog entries for remaining core components
 The core catalog SHALL include generated entries and adapters for KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart. Child references MUST use catalog child types so validators can check the tree.
 
+### Requirement: TextField catalog entry
+The core catalog SHALL include a generated TextField entry and adapter.
+
+#### Scenario: TextField catalog component exists
+- **WHEN** the core catalog is generated
+- **THEN** a TextField entry is present
+
 #### Scenario: Remaining catalog components exist
 - **WHEN** the phase 4 core catalog is generated
 - **THEN** entries for the ten remaining components are present

@@ -5,6 +5,10 @@ export type ButtonClickDetail = {
   label: string;
 };
 
+export type ButtonType = "button" | "submit" | "reset";
+
+const buttonTypes = new Set<ButtonType>(["button", "submit", "reset"]);
+
 /**
  * Labelled action control. Keyboard activation emits a typed click event.
  */
@@ -36,10 +40,25 @@ export class ChikmikButton extends LitElement {
   @property()
   label = "";
 
+  @property()
+  type: ButtonType = "button";
+
   @property({ type: Boolean })
   disabled = false;
 
   #internals = this.attachInternals();
+
+  formResetCallback(): void {
+    this.#internals.setFormValue(this.label);
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
+  #buttonType(): ButtonType {
+    return buttonTypes.has(this.type) ? this.type : "button";
+  }
 
   #onClick(event: Event): void {
     event.stopPropagation();
@@ -52,10 +71,14 @@ export class ChikmikButton extends LitElement {
         composed: true,
       }),
     );
+    const form = this.#internals.form;
+    if (!form) return;
+    if (this.#buttonType() === "submit") form.requestSubmit();
+    if (this.#buttonType() === "reset") form.reset();
   }
 
   protected render() {
-    return html`<button type="button" ?disabled=${this.disabled} @click=${this.#onClick}>
+    return html`<button type=${this.#buttonType()} ?disabled=${this.disabled} @click=${this.#onClick}>
       ${this.label}
     </button>`;
   }

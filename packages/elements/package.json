@@ -2,6 +2,7 @@
   "name": "@chikmik/elements",
   "version": "0.3.0",
   "description": "A2UI-free Lit elements for Chikmik.",
+  "license": "MIT",
   "type": "module",
   "publishConfig": {
     "access": "public"
@@ -11,15 +12,97 @@
     "url": "git+https://github.com/Deb-sharma/chikmik-design-system.git",
     "directory": "packages/elements"
   },
+  "sideEffects": true,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "import": "./dist/select.js"
+    },
+    "./text-field": {
+      "types": "./dist/text-field.d.ts",
+      "import": "./dist/text-field.js"
+    },
+    "./date-range": {
+      "types": "./dist/date-range.d.ts",
+      "import": "./dist/date-range.js"
+    },
+    "./forecast-chart": {
+      "types": "./dist/forecast-chart.d.ts",
+      "import": "./dist/forecast-chart.js"
+    },
+    "./row": {
+      "types": "./dist/row.d.ts",
+      "import": "./dist/row.js"
+    },
+    "./column": {
+      "types": "./dist/column.d.ts",
+      "import": "./dist/column.js"
+    },
+    "./card": {
+      "types": "./dist/card.d.ts",
+      "import": "./dist/card.js"
+    },
+    "./text": {
+      "types": "./dist/text.d.ts",
+      "import": "./dist/text.js"
+    },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "import": "./dist/button.js"
+    },
+    "./data-table": {
+      "types": "./dist/data-table.d.ts",
+      "import": "./dist/data-table.js"
+    },
+    "./kpi-tile": {
+      "types": "./dist/kpi-tile.d.ts",
+      "import": "./dist/kpi-tile.js"
+    },
+    "./alert": {
+      "types": "./dist/alert.d.ts",
+      "import": "./dist/alert.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox.d.ts",
+      "import": "./dist/checkbox.js"
+    },
+    "./radio-group": {
+      "types": "./dist/radio-group.d.ts",
+      "import": "./dist/radio-group.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "import": "./dist/tabs.js"
+    },
+    "./modal": {
+      "types": "./dist/modal.d.ts",
+      "import": "./dist/modal.js"
+    },
+    "./form": {
+      "types": "./dist/form.d.ts",
+      "import": "./dist/form.js"
+    },
+    "./icon": {
+      "types": "./dist/icon.d.ts",
+      "import": "./dist/icon.js"
+    },
+    "./bar-chart": {
+      "types": "./dist/bar-chart.d.ts",
+      "import": "./dist/bar-chart.js"
+    },
+    "./donut-chart": {
+      "types": "./dist/donut-chart.d.ts",
+      "import": "./dist/donut-chart.js"
     }
   },
   "files": [
     "dist",
     "README.md",
+    "LICENSE",
     "LICENSE.lucide.txt"
   ],
   "scripts": {

@@ -44,6 +44,7 @@ test("gallery theme switch restyles the gallery surface", async ({ page }) => {
   await page.goto("/#/gallery");
   await expect(page.getByRole("heading", { name: "Component gallery" })).toBeVisible();
   await expect(page.locator("chikmik-row chikmik-select")).toBeVisible();
+  await expect(page.locator("chikmik-text-field")).toBeVisible();
   await expect(page.locator("chikmik-date-range")).toBeVisible();
   await expect(page.locator("chikmik-forecast-chart")).toBeVisible();
   await expect(page.locator("chikmik-data-table")).toBeVisible();

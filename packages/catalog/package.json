@@ -2,6 +2,7 @@
   "name": "@chikmik/catalog",
   "version": "0.3.0",
   "description": "Self-contained A2UI core catalog, adapters, and host helpers.",
+  "license": "MIT",
   "type": "module",
   "publishConfig": {
     "access": "public"
@@ -31,7 +32,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node ./scripts/copy-generated.mjs && esbuild src/index.ts --bundle --format=esm --outfile=dist/bundle.js --loader:.css=empty",

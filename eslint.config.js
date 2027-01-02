@@ -10,6 +10,7 @@ const packageDirs = [
   "packages/catalog",
   "apps/storybook",
   "apps/demo",
+  "apps/starter",
   "evals",
 ];
 

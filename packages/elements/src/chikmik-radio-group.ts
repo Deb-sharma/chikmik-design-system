@@ -1,5 +1,6 @@
 import { LitElement, css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { setRequiredValidity } from "./form-association.js";
 
 export type RadioOption = { value: string; label: string };
 export type RadioGroupChangeDetail = { value: string };
@@ -58,14 +59,42 @@ export class ChikmikRadioGroup extends LitElement {
   required = false;
 
   #internals = this.attachInternals();
+  #defaultValue = "";
+  #defaultsReady = false;
+
+  protected firstUpdated(): void {
+    this.#defaultValue = this.value;
+    this.#defaultsReady = true;
+    this.#syncForm();
+  }
 
   protected updated(): void {
+    this.#syncForm();
+  }
+
+  formResetCallback(): void {
+    this.value = this.#defaultsReady ? this.#defaultValue : "";
+    this.#syncForm();
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
+  #syncForm(): void {
     this.#internals.setFormValue(this.value);
+    const input = this.renderRoot.querySelector("input");
+    setRequiredValidity(
+      this.#internals,
+      this.required && this.value === "",
+      `${this.label || "Field"} is required`,
+      input,
+    );
   }
 
   #select(value: string): void {
     this.value = value;
-    this.#internals.setFormValue(this.value);
+    this.#syncForm();
     this.dispatchEvent(
       new CustomEvent<RadioGroupChangeDetail>("change", {
         detail: { value: this.value },

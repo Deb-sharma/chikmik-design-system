@@ -59,10 +59,33 @@ export function renderCatalogComponent(
       value: string;
       options: SelectOption[];
       disabled: boolean;
+      name: string;
+      required: boolean;
     };
     el.label = String(resolved.label ?? "");
     el.value = String(resolved.value ?? "");
     el.options = (resolved.options as SelectOption[]) ?? [];
+    el.disabled = Boolean(resolved.disabled);
+    el.name = String(resolved.name ?? "");
+    el.required = Boolean(resolved.required);
+    return el;
+  }
+  if (resolved.component === "TextField") {
+    const el = document.createElement("chikmik-a2ui-text-field") as HTMLElement & {
+      label: string;
+      name: string;
+      value: string;
+      type: string;
+      placeholder: string;
+      required: boolean;
+      disabled: boolean;
+    };
+    el.label = String(resolved.label ?? "");
+    el.name = String(resolved.name ?? "");
+    el.value = String(resolved.value ?? "");
+    el.type = String(resolved.type ?? "text");
+    el.placeholder = String(resolved.placeholder ?? "");
+    el.required = Boolean(resolved.required);
     el.disabled = Boolean(resolved.disabled);
     return el;
   }
@@ -109,9 +132,11 @@ export function renderCatalogComponent(
   if (resolved.component === "Button") {
     const el = document.createElement("chikmik-a2ui-button") as HTMLElement & {
       label: string;
+      type: string;
       disabled: boolean;
     };
     el.label = String(resolved.label ?? "");
+    el.type = String(resolved.type ?? "button");
     el.disabled = Boolean(resolved.disabled);
     return el;
   }

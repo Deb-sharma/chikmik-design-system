@@ -8,14 +8,14 @@ Phase 6 covers token contrast, the core components, and the demo pages: sales, s
 | --- | --- | --- |
 | 1.4.3 Contrast (Minimum) | Vitest contrast checks for body and secondary text on canvas and surface in light and dark themes | Pass at 4.5:1 or higher |
 | 1.4.11 Non-text Contrast | Vitest contrast checks for default control borders on the adjacent surface in both themes | Pass at 3:1 or higher |
-| 1.3.1 Info and Relationships | Select, Checkbox, and RadioGroup use visible labels. DateRange and RadioGroup use a fieldset and legend. DataTable and chart table views use header cells. Tabs use tab and tabpanel roles. Form uses a labelled form and an error summary list | Pass for the tested components |
-| 2.1.1 Keyboard | Playwright keyboard tests change Select with typeahead, change DateRange with arrow keys, activate Button with Enter, sort DataTable, change RadioGroup and Tabs with arrows, and close Modal with Escape | Pass for the tested paths |
+| 1.3.1 Info and Relationships | Select, TextField, Checkbox, and RadioGroup use visible labels. DateRange and RadioGroup use a fieldset and legend. DataTable and chart table views use header cells. Tabs use tab and tabpanel roles. Form uses a labelled form and an error summary list | Pass for the tested components |
+| 2.1.1 Keyboard | Playwright keyboard tests change Select with typeahead, type in TextField, change DateRange with arrow keys, activate Button with Enter, sort DataTable, change RadioGroup and Tabs with arrows, and close Modal with Escape | Pass for the tested paths |
 | 2.1.2 No Keyboard Trap | Modal uses native `dialog.showModal()`, which keeps focus inside the open dialog and releases it on Escape | Pass for the tested Modal path |
 | 2.4.3 Focus Order | Modal returns focus to the opener after Escape | Pass for the tested Modal path |
-| 2.4.6 Headings and Labels | Playwright checks labelled Select, DateRange, Button, DataTable, Checkbox, RadioGroup, Tabs, Modal title, Form, and Icon | Pass for the tested surfaces |
+| 2.4.6 Headings and Labels | Playwright checks labelled Select, TextField, DateRange, Button, DataTable, Checkbox, RadioGroup, Tabs, Modal title, Form, and Icon | Pass for the tested surfaces |
 | 2.4.7 Focus Visible | Component CSS uses `--chikmik-focus-ring` on interactive controls, including Checkbox, RadioGroup, Tabs, Modal, Form, and chart toggles | Present; not measured by axe |
-| 3.3.1 Error Identification | Invalid Form submit lists required-field messages in an error summary | Pass for the tested Form path |
-| 4.1.2 Name, Role, Value | axe-core on labelled Select, DateRange, ForecastChart, layout, Text, Button, DataTable, KpiTile, Alert, Checkbox, RadioGroup, and Icon | No violations reported |
+| 3.3.1 Error Identification | Invalid Form submit lists required-field messages in an error summary, including an empty required TextField | Pass for the tested Form path |
+| 4.1.2 Name, Role, Value | axe-core on labelled Select, TextField, DateRange, ForecastChart, layout, Text, Button, DataTable, KpiTile, Alert, Checkbox, RadioGroup, and Icon | No violations reported |
 | 1.1.1 Non-text Content | Charts expose the title as the accessible name. Table views expose the same values as text. Decorative icons are `aria-hidden`. Meaningful icons use a label | Pass for the tested chart and icon states |
 | 1.4.1 Use of Color | Alert shows the status word as text as well as colour | Pass for the tested Alert states |
 

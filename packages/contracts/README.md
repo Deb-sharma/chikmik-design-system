@@ -1,6 +1,6 @@
 # @chikmik/contracts
 
-Machine-readable contracts for the Chikmik core components, including KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart. Each published component has one Zod contract. Generators emit TypeScript types, Storybook docs and stories, and the core A2UI catalog.
+Machine-readable contracts for the Chikmik core components, including TextField, KpiTile, Alert, Checkbox, RadioGroup, Tabs, Modal, Form, Icon, BarChart, and DonutChart. Each published component has one Zod contract. Generators emit TypeScript types, Storybook docs and stories, and the core A2UI catalog.
 
 ## Install
 

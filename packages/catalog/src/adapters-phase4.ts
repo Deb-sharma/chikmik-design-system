@@ -140,6 +140,39 @@ export class ChikmikA2uiBarChart extends LitElement {
   }
 }
 
+@customElement("chikmik-a2ui-text-field")
+export class ChikmikA2uiTextField extends LitElement {
+  @property() label = "";
+  @property() name = "";
+  @property() value = "";
+  @property() type = "text";
+  @property() placeholder = "";
+  @property({ type: Boolean }) required = false;
+  @property({ type: Boolean }) disabled = false;
+  #onChange(event: Event): void {
+    this.value = (event as CustomEvent<{ value: string }>).detail.value;
+    this.dispatchEvent(
+      new CustomEvent("change", {
+        detail: { value: this.value },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+  protected render() {
+    return html`<chikmik-text-field
+      label=${this.label}
+      name=${this.name}
+      value=${this.value}
+      type=${this.type}
+      placeholder=${this.placeholder}
+      ?required=${this.required}
+      ?disabled=${this.disabled}
+      @change=${this.#onChange}
+    ></chikmik-text-field>`;
+  }
+}
+
 @customElement("chikmik-a2ui-donut-chart")
 export class ChikmikA2uiDonutChart extends LitElement {
   @property() title = "";

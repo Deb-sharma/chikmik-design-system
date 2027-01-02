@@ -9,6 +9,13 @@ export const buttonContract: ComponentContract = {
   },
   props: [
     { name: "label", type: "string", required: true, description: "Visible button label.", bindable: true },
+    {
+      name: "type",
+      type: "string",
+      required: false,
+      description: "Button type: button, submit, or reset.",
+      bindable: false,
+    },
     { name: "disabled", type: "boolean", required: false, description: "Disables the button.", bindable: true },
   ],
   events: [

@@ -2,6 +2,7 @@
   "catalogId": "https://chikmik.com/catalogs/core/v1",
   "components": [
     "Select",
+    "TextField",
     "DateRange",
     "ForecastChart",
     "Row",

@@ -22,6 +22,12 @@ export class ChikmikA2uiSelect extends LitElement {
   @property({ attribute: false })
   options: SelectOption[] = [];
 
+  @property()
+  name = "";
+
+  @property({ type: Boolean })
+  required = false;
+
   @property({ type: Boolean })
   disabled = false;
 
@@ -40,8 +46,10 @@ export class ChikmikA2uiSelect extends LitElement {
   protected render() {
     return html`<chikmik-select
       label=${this.label}
+      name=${this.name}
       value=${this.value}
       .options=${this.options}
+      ?required=${this.required}
       ?disabled=${this.disabled}
       @change=${this.#onChange}
     ></chikmik-select>`;
@@ -183,6 +191,9 @@ export class ChikmikA2uiButton extends LitElement {
   @property()
   label = "";
 
+  @property()
+  type = "button";
+
   @property({ type: Boolean })
   disabled = false;
 
@@ -200,6 +211,7 @@ export class ChikmikA2uiButton extends LitElement {
   protected render() {
     return html`<chikmik-button
       label=${this.label}
+      type=${this.type}
       ?disabled=${this.disabled}
       @click=${this.#onClick}
     ></chikmik-button>`;

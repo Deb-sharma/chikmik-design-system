@@ -83,6 +83,10 @@ const notes = {
     keyboard: "Tab reaches the chart or table toggle. The table view exposes the same values as text.",
     accessibility: "Chart colours come from tokens. Tooltips are plain text. A table view is available for the same data.",
   },
+  TextField: {
+    keyboard: "Tab focuses the labelled input. Typing updates the value.",
+    accessibility: "The control is form-associated and uses a visible label. Automated axe checks cover the default labelled state.",
+  },
 };
 
 async function loadContracts() {
@@ -165,6 +169,10 @@ function generateStories(contract) {
     const args = { ...example };
     if (state === "disabled") args.disabled = true;
     if (state === "empty" && contract.name === "Select") args.options = [];
+    if (state === "invalid" && contract.name === "TextField") {
+      args.required = true;
+      args.value = "";
+    }
     if (state === "empty" && contract.name === "DateRange") {
       args.start = "";
       args.end = "";
@@ -203,6 +211,8 @@ function generateStories(contract) {
         if (contract.name === "DonutChart") args.slices = [];
       }
     }
+    const extraAttrs =
+      contract.name === "TextField" && state === "invalid" ? "\n    invalid" : "";
     const renderArgs = bindings ? "(args)" : "()";
     const slotted =
       contract.name === "Modal"
@@ -210,14 +220,14 @@ function generateStories(contract) {
         : contract.name === "Tabs"
           ? `<chikmik-text text="Overview panel"></chikmik-text><chikmik-text text="Details panel"></chikmik-text>`
           : contract.name === "Form"
-            ? `<chikmik-checkbox label="Include forecast" name="forecast"></chikmik-checkbox>`
+            ? `<chikmik-text-field label="Account name" name="account" value="Northwind"></chikmik-text-field><chikmik-checkbox label="Include forecast" name="forecast"></chikmik-checkbox>`
             : contract.props.some((prop) => prop.type === "child" || prop.type === "childList")
               ? `<chikmik-text text="Section"></chikmik-text>`
               : "";
     return `export const ${storyName(state)}: StoryObj = {
   args: ${JSON.stringify(args, null, 2)},
   render: ${renderArgs} => html\`<${contract.tag}
-${bindings}
+${bindings}${extraAttrs}
   >${slotted}</${contract.tag}>\`,
 };`;
   });
@@ -335,6 +345,16 @@ function generateCatalog(contracts, catalogId) {
       component: z.literal(contract.name),
     };
     for (const prop of contract.props) {
+      if (contract.name === "TextField" && prop.name === "type") {
+        shape[prop.name] = z.enum(["text", "email", "password", "search"]).describe(prop.description);
+        if (!prop.required) shape[prop.name] = shape[prop.name].optional();
+        continue;
+      }
+      if (contract.name === "Button" && prop.name === "type") {
+        shape[prop.name] = z.enum(["button", "submit", "reset"]).describe(prop.description);
+        if (!prop.required) shape[prop.name] = shape[prop.name].optional();
+        continue;
+      }
       if (contract.name === "Icon" && prop.name === "name") {
         shape[prop.name] = z
           .enum([

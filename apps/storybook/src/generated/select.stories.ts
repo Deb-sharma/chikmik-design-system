@@ -73,6 +73,8 @@ export const Default: StoryObj = {
     label=${args.label ?? ""}
     value=${args.value ?? ""}
     .options=${args.options ?? []}
+    name=${args.name ?? ""}
+    ?required=${args.required ?? false}
     ?disabled=${args.disabled ?? false}
   ></chikmik-select>`,
 };
@@ -97,6 +99,8 @@ export const Disabled: StoryObj = {
     label=${args.label ?? ""}
     value=${args.value ?? ""}
     .options=${args.options ?? []}
+    name=${args.name ?? ""}
+    ?required=${args.required ?? false}
     ?disabled=${args.disabled ?? false}
   ></chikmik-select>`,
 };
@@ -111,6 +115,8 @@ export const Empty: StoryObj = {
     label=${args.label ?? ""}
     value=${args.value ?? ""}
     .options=${args.options ?? []}
+    name=${args.name ?? ""}
+    ?required=${args.required ?? false}
     ?disabled=${args.disabled ?? false}
   ></chikmik-select>`,
 };

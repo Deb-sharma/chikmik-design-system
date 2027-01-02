@@ -60,6 +60,7 @@ export const Default: StoryObj = {
 },
   render: (args) => html`<chikmik-button
     label=${args.label ?? ""}
+    type=${args.type ?? ""}
     ?disabled=${args.disabled ?? false}
   ></chikmik-button>`,
 };
@@ -71,6 +72,7 @@ export const Disabled: StoryObj = {
 },
   render: (args) => html`<chikmik-button
     label=${args.label ?? ""}
+    type=${args.type ?? ""}
     ?disabled=${args.disabled ?? false}
   ></chikmik-button>`,
 };

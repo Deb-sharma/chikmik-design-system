@@ -9,6 +9,11 @@ const config: StorybookConfig = {
   core: {
     disableTelemetry: true,
   },
+  async viteFinal(viteConfig) {
+    const base = process.env.STORYBOOK_BASE;
+    if (base) viteConfig.base = base;
+    return viteConfig;
+  },
 };
 
 export default config;

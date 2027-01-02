@@ -5,7 +5,7 @@ export const selectContract: ComponentContract = {
   tag: "chikmik-select",
   description: {
     use: "Use Select when a person must choose one value from a short labelled list, such as a region or status filter.",
-    avoid: "Do not use Select for free text, multi-select, or a date range. Use DateRange for start and end dates.",
+    avoid: "Do not use Select for free text, multi-select, or a date range. Use TextField for free text and DateRange for start and end dates.",
   },
   props: [
     { name: "label", type: "string", required: true, description: "Visible label for the control.", bindable: true },
@@ -21,6 +21,8 @@ export const selectContract: ComponentContract = {
         { name: "label", type: "string", required: true },
       ],
     },
+    { name: "name", type: "string", required: false, description: "Form field name.", bindable: false },
+    { name: "required", type: "boolean", required: false, description: "Requires a selected value.", bindable: true },
     { name: "disabled", type: "boolean", required: false, description: "Disables the control.", bindable: true },
   ],
   events: [

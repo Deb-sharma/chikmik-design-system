@@ -16,6 +16,7 @@ test("generated catalog is self-contained and includes the sales-page entries", 
   expect(catalog.$id).toBe(CATALOG_ID);
   expect(Object.keys(catalog.components)).toEqual([
     "Select",
+    "TextField",
     "DateRange",
     "ForecastChart",
     "Row",
@@ -67,6 +68,22 @@ test("catalog JSON renders Select and a change event reaches the host", async ({
   });
   expect(value).toBe("amer");
   await expect(page.locator("chikmik-select")).toBeVisible();
+});
+
+test("catalog JSON renders TextField from bound values", async ({ page }) => {
+  await page.goto("/packages/catalog/tests/fixture.html");
+  await page.waitForFunction(() => typeof window.renderCatalogComponent === "function");
+  await page.evaluate(() => {
+    document.querySelector("#root")!.append(
+      window.renderCatalogComponent({
+        id: "account",
+        component: "TextField",
+        label: "Account name",
+        value: "Northwind",
+      }),
+    );
+  });
+  await expect(page.locator("chikmik-text-field input")).toHaveValue("Northwind");
 });
 
 test("catalog JSON renders DateRange with bound values", async ({ page }) => {

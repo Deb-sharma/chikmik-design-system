@@ -64,6 +64,7 @@ export function renderGallery(host: HTMLElement): void {
           { value: "amer", label: "AMER" },
         ],
       }),
+      el("chikmik-text-field", { label: "Account name", name: "account", value: "Northwind" }),
       el("chikmik-date-range", { label: "Range", start: "2026-07-01", end: "2026-12-31" }),
       el("chikmik-checkbox", { label: "Include forecast", checked: true }),
       el("chikmik-button", { label: "Gallery action" }),
