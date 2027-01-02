@@ -1,6 +1,6 @@
 {
   "name": "@chikmik/catalog",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Self-contained A2UI core catalog, adapters, and host helpers.",
   "license": "MIT",
   "type": "module",
@@ -44,8 +44,8 @@
   "dependencies": {
     "@a2ui/lit": "0.17.3",
     "@a2ui/web_core": "0.19.1",
-    "@chikmik/elements": "0.3.0",
-    "@chikmik/tokens": "0.3.0",
+    "@chikmik/elements": "0.4.0",
+    "@chikmik/tokens": "0.4.0",
     "lit": "^3.3.3",
     "zod": "^4.6.7"
   },
